@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-y-tests:
+    name: lint-y-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias, lint y tests
+        run: |
+          set -e
+          encontrados=0
+          for carpeta in api web; do
+            if [ ! -f "$carpeta/package.json" ]; then
+              echo "::notice::La carpeta '$carpeta' todavía no tiene package.json; se omite."
+              continue
+            fi
+            encontrados=1
+            echo "== $carpeta =="
+            (
+              cd "$carpeta"
+              if [ -f package-lock.json ]; then
+                npm ci
+              else
+                npm install
+              fi
+              npm run lint
+              npm test
+            )
+          done
+          if [ "$encontrados" -eq 0 ]; then
+            echo "::notice::Todavía no hay proyectos 'api/' ni 'web/' para validar."
+          fi
