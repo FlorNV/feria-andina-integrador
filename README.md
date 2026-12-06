@@ -43,6 +43,14 @@ npm run lint
 
 > La estructura `web/` y `api/` se está incorporando de forma incremental. Los comandos aplican una vez que cada subcarpeta tenga su `package.json`.
 
+## Documentación
+
+- [`docs/plan.md`](docs/plan.md) · equipo, roles, backlog, sprints y acuerdos.
+- [`docs/decisiones.md`](docs/decisiones.md) · registro de decisiones (ADR).
+- [`docs/setup-repositorio.md`](docs/setup-repositorio.md) · repo, CI y protección de `main`.
+- [`docs/bitacora.md`](docs/bitacora.md) · uso de IA e impacto.
+- `docs/api-pedidos.md` · contrato de API (pendiente).
+
 ## Equipo y flujo de trabajo
 
 El equipo, roles, backlog priorizado y sprints están en `docs/plan.md`.

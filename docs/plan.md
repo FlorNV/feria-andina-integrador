@@ -39,7 +39,14 @@
 | Riesgo                             | Qué hacemos si pasa                                            |
 | ---------------------------------- | -------------------------------------------------------------- |
 | Stock inconsistente por concurrencia | Validación/transacción en el servicio y constraint en la DB  |
-| CI no bloquea el merge             | Configurar branch protection de `main`                         |
+| CI no bloquea el merge             | Resuelto: protección de `main` con check `lint-y-tests` y 1 aprobación (ver `docs/setup-repositorio.md`) |
 | Contrato desactualizado            | Actualizar `docs/api-pedidos.md` en el mismo PR                |
 | Alcance fuera del MVP              | Registrarlo en "próximos pasos" del `README`                   |
 | Login simple mal asegurado         | Contraseñas hasheadas y sin secretos en el repo                |
+
+## Documentación relacionada
+
+- `docs/decisiones.md` · registro de decisiones (ADR).
+- `docs/setup-repositorio.md` · repo, CI y protección de `main`.
+- `docs/bitacora.md` · uso de IA e impacto.
+- `docs/api-pedidos.md` · contrato de API (pendiente).
