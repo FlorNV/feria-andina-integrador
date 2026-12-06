@@ -62,8 +62,10 @@ Hay dos roles:
 
 - `README` que una persona nueva pueda seguir desde una carpeta limpia.
 - `docs/plan.md` al día con roles, backlog priorizado y sprints.
+- `docs/decisiones.md` con las decisiones de arquitectura y proceso (ADR).
+- `docs/setup-repositorio.md` con el setup, CI y protección de `main`.
+- `docs/bitacora.md` con el registro de uso de IA y su impacto.
 - `docs/api-pedidos.md` (OpenAPI) actualizado ante cada cambio de contrato.
-- Bitácora que muestre cómo se usó la IA y qué impacto tuvo.
 - Diseño **mobile-first**: muchas cooperativas operan desde el celular en la feria.
 
 ## Fuera de alcance (próximos pasos)
