@@ -33,9 +33,9 @@ Registro de decisiones de arquitectura y proceso (ADR). Cada entrada documenta e
 ## ADR-003 · Ramas, commits y PR
 
 - **Contexto:** Se necesita un flujo de trabajo predecible y revisable.
-- **Decisión:** Ramas `feature/<issue>-<nombre>`, **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`) y PR con al menos una revisión de otra persona antes del merge.
+- **Decisión:** Ramas `feature/<nombre>`, **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`) y PR con al menos una revisión de otra persona antes del merge. El backlog se gestiona en `docs/plan.md` (no se usan issues de GitHub como unidad obligatoria).
 - **Consecuencias:** No se pushea directo a `main`; todo cambio pasa por PR con revisión y CI en verde.
-- **Estado:** Aceptada.
+- **Estado:** Aceptada (actualizada: se retiró la convención basada en issues).
 
 ## ADR-004 · CI con GitHub Actions
 

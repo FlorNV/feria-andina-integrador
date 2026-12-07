@@ -52,6 +52,12 @@ Registro de cómo el equipo usó IA durante la preparación de Feria Andina, qu�
 - **Revisión humana:** se validaron comandos reproducibles y enlaces entre documentos.
 - **Impacto:** decisiones trazables y reproducibles para nuevas personas del equipo.
 
+### 7 · Ajuste de backlog (sin issues)
+
+- **Acción con IA:** se propuso gestionar el backlog con issues/labels y Project en GitHub; se crearon issues y labels de prueba.
+- **Revisión humana:** el equipo decidió no usar issues ni tablero en GitHub. Se eliminaron los issues #2–#9 y los labels custom creados, y se conservaron los labels por defecto.
+- **Impacto:** el backlog y los acuerdos quedan centralizados en `docs/plan.md`; la convención de ramas pasa a `feature/<nombre>`.
+
 ## Criterios de uso responsable de IA
 
 - La IA propone; el equipo decide prioridades y aprueba cambios.

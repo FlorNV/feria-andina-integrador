@@ -44,7 +44,7 @@ Hay dos roles:
 - Separar capas en la API: ruta, controlador, servicio y validación.
 - Errores de la API con formato `{ "error": "string" }` y códigos HTTP coherentes (`400`, `403`, `404`, `409`).
 - Usar **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
-- Ramas con formato `feature/<issue>-<nombre>`; todo PR requiere al menos una revisión y no se mergea con el pipeline en rojo.
+- Ramas con formato `feature/<nombre>`; todo PR requiere al menos una revisión y no se mergea con el pipeline en rojo.
 
 ## Seguridad (RNF)
 

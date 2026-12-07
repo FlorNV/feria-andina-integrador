@@ -77,12 +77,14 @@ gh api repos/FlorNV/feria-andina-integrador/branches/main/protection --jq '{
 
 ## Flujo de trabajo
 
-1. Crear rama desde `main`: `git switch -c feature/<issue>-<nombre>`.
+1. Crear rama desde `main`: `git switch -c feature/<nombre>`.
 2. Hacer commits con **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
-3. Pushear la rama: `git push -u origin feature/<issue>-<nombre>`.
-4. Abrir PR hacia `main`: `gh pr create --base main --head feature/<issue>-<nombre>`.
+3. Pushear la rama: `git push -u origin feature/<nombre>`.
+4. Abrir PR hacia `main`: `gh pr create --base main --head feature/<nombre>`.
 5. Obtener al menos 1 aprobación y el check `lint-y-tests` en verde.
 6. Mergear el PR (no se permite push directo a `main`).
+
+> El backlog se gestiona en `docs/plan.md` (no se usan issues de GitHub).
 
 ## Verificación inicial del entorno
 

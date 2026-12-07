@@ -55,7 +55,7 @@ npm run lint
 
 El equipo, roles, backlog priorizado y sprints están en `docs/plan.md`.
 
-- Ramas: `feature/<issue>-<nombre>`.
+- Ramas: `feature/<nombre>`.
 - Los PRs requieren al menos una revisión.
 - No se mergea con el pipeline en rojo.
 - Commits con **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).

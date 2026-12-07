@@ -11,16 +11,18 @@
 
 ## Backlog priorizado
 
-| #   | Historia (link al issue)                                                                                    | Estimación | Responsable | Sprint |
+> El backlog se gestiona en este archivo (sin issues en GitHub).
+
+| #   | Historia                                                                                                    | Estimación | Responsable | Sprint |
 | --- | ----------------------------------------------------------------------------------------------------------- | ---------- | ----------- | ------ |
-| 1   | Como cooperativa, quiero iniciar sesión, para gestionar solo mi catálogo y pedidos (issue por crear)        | M          | Back        | 1      |
-| 2   | Como comprador, quiero iniciar sesión, para armar pedidos de una cooperativa (issue por crear)              | M          | Back        | 1      |
-| 3   | Como cooperativa, quiero ABM de productos con stock, para mantener mi catálogo actualizado (issue por crear) | M          | Back/Front  | 1      |
-| 4   | Como comprador, quiero ver el catálogo de una cooperativa, para elegir productos (issue por crear)          | S          | Front       | 1      |
-| 5   | Como comprador, quiero armar y confirmar un pedido, para reservar productos (issue por crear)               | L          | Back/Front  | 2      |
-| 6   | Como cooperativa, quiero cambiar el estado recibido → preparado → entregado, para informar la etapa (issue por crear) | M | Back | 2 |
-| 7   | Como cooperativa, quiero ver ventas por producto y por mes, para saber qué se vende más (issue por crear)   | L          | Back/Front  | 2      |
-| 8   | Como equipo, quiero CI en GitHub Actions que corra lint y tests, para no mergear roto (issue por crear)     | S          | DevOps      | 2      |
+| 1   | Como cooperativa, quiero iniciar sesión, para gestionar solo mi catálogo y pedidos                          | M          | Back        | 1      |
+| 2   | Como comprador, quiero iniciar sesión, para armar pedidos de una cooperativa                                | M          | Back        | 1      |
+| 3   | Como cooperativa, quiero dar de alta, modificar y eliminar productos con stock, para mantener mi catálogo actualizado | M     | Back/Front  | 1      |
+| 4   | Como comprador, quiero ver el catálogo de una cooperativa, para elegir qué productos pedir                  | S          | Front       | 1      |
+| 5   | Como comprador, quiero armar y confirmar un pedido, para reservar productos                                  | L          | Back/Front  | 2      |
+| 6   | Como cooperativa, quiero cambiar el estado recibido → preparado → entregado, para informar la etapa         | M          | Back        | 2      |
+| 7   | Como cooperativa, quiero ver las ventas por producto y por mes, para saber qué se vende más                 | L          | Back/Front  | 2      |
+| 8   | Como equipo, quiero un pipeline de CI en GitHub Actions, para no mergear cambios rotos                      | S          | DevOps      | 2      |
 
 ## Sprints
 
@@ -29,7 +31,7 @@
 
 ## Acuerdos del equipo
 
-- Ramas: `feature/<issue>-<nombre>`
+- Ramas: `feature/<nombre>`
 - Todo PR tiene al menos una revisión de otra persona
 - Nadie mergea con el pipeline en rojo
 - Reunión de seguimiento: por definir
