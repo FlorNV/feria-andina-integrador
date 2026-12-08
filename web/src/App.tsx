@@ -1,10 +1,16 @@
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './componentes/Layout';
+import { LoginPagina } from './paginas/LoginPagina';
 import { useAppSelector } from './store/hooks';
+import {
+  seleccionarEsCooperativa,
+  seleccionarEstaAutenticado,
+  seleccionarUsuario,
+} from './store/slices/sesionSlice';
 import estilos from './App.module.css';
 
 function VistaInicio() {
-  const usuario = useAppSelector((state) => state.sesion.usuario);
+  const usuario = useAppSelector(seleccionarUsuario);
 
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-inicio">
@@ -17,12 +23,13 @@ function VistaInicio() {
           stock y seguí cada entrega desde el celular.
         </p>
         <div className={estilos.acciones}>
-          <Link to="/ingresar" className={estilos.botonPrimario}>
-            {usuario ? 'Cambiar cuenta' : 'Ingresar a mi cuenta'}
-          </Link>
-          {usuario && (
-            <Link to="/panel" className={estilos.botonSecundario}>
-              Ir a mi panel
+          {usuario ? (
+            <Link to="/panel" className={estilos.botonPrimario}>
+              {usuario.rol === 'cooperativa' ? 'Ir a mi cooperativa' : 'Ver mis pedidos'}
+            </Link>
+          ) : (
+            <Link to="/ingresar" className={estilos.botonPrimario}>
+              Ingresar a mi cuenta
             </Link>
           )}
         </div>
@@ -48,42 +55,31 @@ function VistaInicio() {
   );
 }
 
-function VistaIngresarBase() {
-  return (
-    <section className={estilos.seccion} aria-labelledby="titulo-ingresar">
-      <div className={estilos.panelSimple}>
-        <h1 id="titulo-ingresar" className={estilos.tituloSeccion}>
-          Ingreso a Feria Andina
-        </h1>
-        <p className={estilos.texto}>
-          El formulario de acceso para cooperativas y compradores se incorpora en Sprint 1 (Issue
-          #14), conectado a <code>POST /auth/login</code>.
-        </p>
-        <Link to="/" className={estilos.botonSecundario}>
-          Volver al catálogo
-        </Link>
-      </div>
-    </section>
-  );
-}
+function VistaPanel() {
+  const estaAutenticado = useAppSelector(seleccionarEstaAutenticado);
+  const usuario = useAppSelector(seleccionarUsuario);
+  const esCooperativa = useAppSelector(seleccionarEsCooperativa);
 
-function VistaPanelBase() {
-  const usuario = useAppSelector((state) => state.sesion.usuario);
+  if (!estaAutenticado || !usuario) {
+    return <Navigate to="/ingresar" replace />;
+  }
 
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-panel">
       <div className={estilos.panelSimple}>
         <h1 id="titulo-panel" className={estilos.tituloSeccion}>
-          {usuario ? `Hola, ${usuario.nombre}` : 'Panel de gestión'}
+          Hola, {usuario.nombre}
         </h1>
         <p className={estilos.texto}>
-          {usuario
-            ? `Sesión activa con rol ${usuario.rol}.`
-            : 'Iniciá sesión para gestionar productos, pedidos y ventas.'}
+          {esCooperativa
+            ? 'Sesión activa como cooperativa. Desde acá vas a gestionar tus productos con stock, los pedidos recibidos y tus ventas.'
+            : 'Sesión activa como comprador. Desde acá vas a consultar el catálogo, confirmar pedidos y ver su estado.'}
         </p>
-        <Link to="/" className={estilos.botonSecundario}>
-          Ir al inicio
-        </Link>
+        <div className={estilos.acciones}>
+          <Link to="/" className={estilos.botonSecundario}>
+            Ver catálogo
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -94,8 +90,8 @@ export function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<VistaInicio />} />
-        <Route path="/ingresar" element={<VistaIngresarBase />} />
-        <Route path="/panel" element={<VistaPanelBase />} />
+        <Route path="/ingresar" element={<LoginPagina />} />
+        <Route path="/panel" element={<VistaPanel />} />
         <Route path="*" element={<VistaInicio />} />
       </Routes>
     </Layout>

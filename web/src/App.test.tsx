@@ -38,10 +38,10 @@ describe('App base de Feria Andina', () => {
     await user.click(screen.getByRole('link', { name: /^ingresar$/i }));
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /ingreso a feria andina/i }),
+      screen.getByRole('heading', { level: 1, name: /ingresar a feria andina/i }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('link', { name: /volver al catálogo/i }));
+    await user.click(screen.getByRole('link', { name: /volver al catálogo público/i }));
     expect(
       screen.getByRole('heading', { level: 1, name: /pedidos claros y stock al día/i }),
     ).toBeInTheDocument();
@@ -65,7 +65,7 @@ describe('App base de Feria Andina', () => {
 
     renderizarApp('/', store);
 
-    const enlacePanel = screen.getByRole('link', { name: /mi cooperativa/i });
+    const enlacePanel = screen.getByRole('link', { name: /^mi cooperativa$/i });
     await user.click(enlacePanel);
 
     expect(screen.getByRole('heading', { level: 1, name: /hola, rosa vilte/i })).toBeInTheDocument();
