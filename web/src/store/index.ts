@@ -3,6 +3,7 @@ import { carritoReducer } from './slices/carritoSlice';
 import { catalogoReducer } from './slices/catalogoSlice';
 import { pedidosReducer } from './slices/pedidosSlice';
 import { sesionReducer } from './slices/sesionSlice';
+import { ventasReducer } from './slices/ventasSlice';
 
 export function crearStore() {
   return configureStore({
@@ -11,6 +12,7 @@ export function crearStore() {
       catalogo: catalogoReducer,
       carrito: carritoReducer,
       pedidos: pedidosReducer,
+      ventas: ventasReducer,
     },
   });
 }
