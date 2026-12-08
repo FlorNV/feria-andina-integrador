@@ -13,6 +13,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - Matriz de casos de prueba felices y borde RF1–RF5 y auditoría de discrepancias en `docs/qa-matriz.md` (#12, PR #32).
 - Base ejecutable de `web/` (Vite + React + TypeScript estricto + Redux Toolkit + React Router + CSS Modules + Vitest + Testing Library), tipos alineados 1 a 1 con `docs/openapi.yaml`, cliente HTTP centralizado y diseño base mobile-first (#11).
 - Plantillas iniciales de trazabilidad de IA: `docs/bitacora.md`, `docs/impacto.md` y `CHANGELOG.md` (#11).
+- RF1 Back: endpoints `POST /auth/login` y `GET /auth/me` con verificación `scrypt` (`timingSafeEqual`), sesiones en memoria y middlewares de control de acceso por rol y `cooperativaId` (#13).
 
 ### Removed
 - Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).

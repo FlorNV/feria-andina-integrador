@@ -16,6 +16,13 @@ export interface Usuario {
   cooperativaId?: string;
 }
 
+export type UsuarioPublico = Omit<Usuario, 'passwordHash'>;
+
+export interface LoginResponse {
+  token: string;
+  usuario: UsuarioPublico;
+}
+
 export interface Producto {
   id: string;
   cooperativaId: string;
