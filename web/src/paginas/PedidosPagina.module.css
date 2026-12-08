@@ -1,0 +1,322 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.titulo {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--color-texto);
+}
+
+.bajada {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  max-width: 62ch;
+}
+
+.accionesEncabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.resumenEstados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.metrica {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metricaLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.metricaValor {
+  font-family: var(--fuente-display);
+  font-size: 1.5rem;
+  color: var(--color-texto);
+}
+
+.alertaExito {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-ok-fondo);
+  border: 1px solid var(--color-ok);
+  color: var(--color-ok);
+  font-weight: 600;
+}
+
+.alertaError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.estadoInfo {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+}
+
+.cajaVacia {
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radio-md);
+  border: 1px dashed var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.textoVacio {
+  margin: 0;
+  color: var(--color-texto-secundario);
+}
+
+.listaPedidos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tarjetaPedido {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pedidoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.pedidoId {
+  margin: 0 0 0.2rem;
+  font-size: 1.125rem;
+  color: var(--color-texto);
+}
+
+.pedidoFecha {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-texto-secundario);
+}
+
+.badgeEstado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radio-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.estadoRecibido {
+  background-color: var(--color-alerta-fondo);
+  color: var(--color-alerta);
+}
+
+.estadoPreparado {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+}
+
+.estadoEntregado {
+  background-color: var(--color-ok-fondo);
+  color: var(--color-ok);
+}
+
+.listaItems {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.itemFila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.itemNombre {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.itemCantidad {
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.itemSubtotal {
+  font-weight: 700;
+  color: var(--color-texto);
+  white-space: nowrap;
+}
+
+.historial {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.historialPaso {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--color-texto-secundario);
+}
+
+.historialEstado {
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.historialFecha {
+  color: var(--color-texto-secundario);
+}
+
+.pedidoPie {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bloqueTotal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.etiquetaTotal {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.total {
+  font-size: 1.25rem;
+  color: var(--color-texto);
+}
+
+.estadoFinalizado {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ok);
+}
+
+.botonPrimario,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  padding: 0 1.1rem;
+  border-radius: var(--radio-md);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion-rapida);
+}
+
+.botonPrimario {
+  background-color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonPrimario:hover:not(:disabled) {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonSecundario {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  color: var(--color-texto);
+}
+
+.botonSecundario:hover:not(:disabled) {
+  background-color: var(--color-superficie-suave);
+}
+
+.botonPrimario:disabled,
+.botonSecundario:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (min-width: 640px) {
+  .encabezado {
+    flex-direction: row;
+    align-items: center;
+  }
+}
