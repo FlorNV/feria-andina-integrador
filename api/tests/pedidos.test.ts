@@ -1,9 +1,19 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import type { Express } from 'express';
-import { Conflicto, ErrorValidacion, NoEncontrado } from '../src/errores/errores';
+import {
+  AccesoDenegado,
+  Conflicto,
+  ErrorValidacion,
+  NoEncontrado,
+} from '../src/errores/errores';
 import { RepositorioMemoria } from '../src/repositorios/repositorioMemoria';
-import { crearPedido } from '../src/servicios/pedidos.servicio';
+import { hashearPassword } from '../src/servicios/password.servicio';
+import {
+  cambiarEstadoPedido,
+  crearPedido,
+  listarPedidosPorUsuario,
+} from '../src/servicios/pedidos.servicio';
 import { crearAppTest } from './helpers/crearAppTest';
 import { crearSeedTest, PASSWORD_TEST } from './helpers/seed';
 
@@ -392,6 +402,352 @@ describe('RF3 · Pedidos y límite de stock', () => {
 
       expect(res.status).toBe(401);
       expect(res.body).toEqual({ error: expect.any(String) });
+    });
+  });
+});
+
+function crearSeedConPedidos() {
+  const seed = crearSeedMultiProducto();
+  const fechaBase = '2026-02-01T10:00:00.000Z';
+
+  seed.usuarios.push({
+    id: 'user-comprador-2',
+    nombre: 'Carlos Pérez',
+    email: 'carlos@comprador.com',
+    passwordHash: hashearPassword(PASSWORD_TEST, '33445566778899aabbccddeeff001122'),
+    rol: 'comprador',
+  });
+
+  seed.pedidos.push(
+    {
+      id: 'ped-manos-recibido',
+      cooperativaId: 'coop-manos',
+      compradorId: 'user-comprador-1',
+      items: [
+        {
+          productoId: 'prod-manos-1',
+          nombre: 'Bufanda de llama',
+          cantidad: 2,
+          precioUnitario: 15000,
+          subtotal: 30000,
+        },
+      ],
+      total: 30000,
+      estado: 'recibido',
+      historialEstados: [{ estado: 'recibido', fecha: fechaBase }],
+      creadoEn: fechaBase,
+      actualizadoEn: fechaBase,
+    },
+    {
+      id: 'ped-manos-preparado',
+      cooperativaId: 'coop-manos',
+      compradorId: 'user-comprador-2',
+      items: [
+        {
+          productoId: 'prod-manos-2',
+          nombre: 'Gorro andino',
+          cantidad: 1,
+          precioUnitario: 8000,
+          subtotal: 8000,
+        },
+      ],
+      total: 8000,
+      estado: 'preparado',
+      historialEstados: [
+        { estado: 'recibido', fecha: fechaBase },
+        { estado: 'preparado', fecha: '2026-02-01T11:00:00.000Z' },
+      ],
+      creadoEn: fechaBase,
+      actualizadoEn: '2026-02-01T11:00:00.000Z',
+    },
+    {
+      id: 'ped-tejedoras-recibido',
+      cooperativaId: 'coop-tejedoras',
+      compradorId: 'user-comprador-1',
+      items: [
+        {
+          productoId: 'prod-tejedoras-1',
+          nombre: 'Manta tejida',
+          cantidad: 1,
+          precioUnitario: 30000,
+          subtotal: 30000,
+        },
+      ],
+      total: 30000,
+      estado: 'recibido',
+      historialEstados: [{ estado: 'recibido', fecha: fechaBase }],
+      creadoEn: fechaBase,
+      actualizadoEn: fechaBase,
+    },
+  );
+
+  return seed;
+}
+
+describe('RF4 · Listado por rol y estados del pedido', () => {
+  describe('Regla de negocio (servicios listarPedidosPorUsuario y cambiarEstadoPedido)', () => {
+    it('filtra pedidos por cooperativaId o compradorId según el rol del usuario', async () => {
+      const repositorio = new RepositorioMemoria(crearSeedConPedidos());
+
+      const pedidosCoopManos = await listarPedidosPorUsuario(repositorio, {
+        id: 'user-coop-manos',
+        nombre: 'Rosa Vilte',
+        email: 'rosa@manosdelaquebrada.com',
+        rol: 'cooperativa',
+        cooperativaId: 'coop-manos',
+      });
+      expect(pedidosCoopManos.map((p) => p.id)).toEqual([
+        'ped-manos-recibido',
+        'ped-manos-preparado',
+      ]);
+
+      const pedidosComprador1 = await listarPedidosPorUsuario(repositorio, {
+        id: 'user-comprador-1',
+        nombre: 'Lucía Gómez',
+        email: 'lucia@comprador.com',
+        rol: 'comprador',
+      });
+      expect(pedidosComprador1.map((p) => p.id)).toEqual([
+        'ped-manos-recibido',
+        'ped-tejedoras-recibido',
+      ]);
+    });
+
+    it('permite transición recibido -> preparado -> entregado y rechaza transiciones inválidas sin mutar estado', async () => {
+      const repositorio = new RepositorioMemoria(crearSeedConPedidos());
+
+      await expect(
+        cambiarEstadoPedido(repositorio, 'coop-manos', 'ped-manos-recibido', 'entregado'),
+      ).rejects.toBeInstanceOf(Conflicto);
+
+      await expect(
+        cambiarEstadoPedido(repositorio, 'coop-manos', 'ped-manos-preparado', 'recibido'),
+      ).rejects.toBeInstanceOf(Conflicto);
+
+      await expect(
+        cambiarEstadoPedido(repositorio, 'coop-manos', 'ped-tejedoras-recibido', 'preparado'),
+      ).rejects.toBeInstanceOf(AccesoDenegado);
+
+      const preparado = await cambiarEstadoPedido(
+        repositorio,
+        'coop-manos',
+        'ped-manos-recibido',
+        'preparado',
+      );
+      expect(preparado.estado).toBe('preparado');
+      expect(preparado.historialEstados).toHaveLength(2);
+
+      const entregado = await cambiarEstadoPedido(
+        repositorio,
+        'coop-manos',
+        'ped-manos-recibido',
+        'entregado',
+      );
+      expect(entregado.estado).toBe('entregado');
+      expect(entregado.historialEstados).toHaveLength(3);
+
+      await expect(
+        cambiarEstadoPedido(repositorio, 'coop-manos', 'ped-manos-recibido', 'preparado'),
+      ).rejects.toBeInstanceOf(Conflicto);
+    });
+  });
+
+  describe('GET /pedidos (integración HTTP)', () => {
+    it('RF4-07: cooperativa ve solo pedidos propios e ignora query params ajenos', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const res = await request(app)
+        .get('/pedidos?cooperativaId=coop-tejedoras&compradorId=user-comprador-1')
+        .set('Authorization', `Bearer ${tokenManos}`);
+
+      expect(res.status).toBe(200);
+      expect((res.body as Array<{ id: string }>).map((p) => p.id)).toEqual([
+        'ped-manos-recibido',
+        'ped-manos-preparado',
+      ]);
+    });
+
+    it('comprador ve solo sus propios pedidos e ignora query params ajenos', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenComprador2 = await obtenerToken(app, 'carlos@comprador.com');
+
+      const res = await request(app)
+        .get('/pedidos?compradorId=user-comprador-1')
+        .set('Authorization', `Bearer ${tokenComprador2}`);
+
+      expect(res.status).toBe(200);
+      expect((res.body as Array<{ id: string }>).map((p) => p.id)).toEqual([
+        'ped-manos-preparado',
+      ]);
+    });
+
+    it('responde 401 si se consulta GET /pedidos sin autenticación', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+
+      const res = await request(app).get('/pedidos');
+
+      expect(res.status).toBe(401);
+      expect(res.body).toEqual({ error: expect.any(String) });
+    });
+  });
+
+  describe('PATCH /pedidos/:id/estado (integración HTTP)', () => {
+    it('RF4-01: cambia pedido propio de recibido a preparado (200) y agrega cambio con fecha ISO', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const res = await request(app)
+        .patch('/pedidos/ped-manos-recibido/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'preparado' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.estado).toBe('preparado');
+      expect(res.body.historialEstados).toHaveLength(2);
+      expect(res.body.historialEstados[1]).toEqual({
+        estado: 'preparado',
+        fecha: expect.any(String),
+      });
+      expect(Number.isNaN(Date.parse(res.body.historialEstados[1].fecha as string))).toBe(false);
+    });
+
+    it('RF4-02: cambia pedido propio de preparado a entregado (200) y registra tercer timestamp', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const res = await request(app)
+        .patch('/pedidos/ped-manos-preparado/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'entregado' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.estado).toBe('entregado');
+      expect(res.body.historialEstados).toHaveLength(3);
+      expect(res.body.historialEstados[2]).toEqual({
+        estado: 'entregado',
+        fecha: expect.any(String),
+      });
+      expect(Number.isNaN(Date.parse(res.body.historialEstados[2].fecha as string))).toBe(false);
+    });
+
+    it('RF4-03: responde 409 al intentar saltar de recibido a entregado sin modificar estado ni historial', async () => {
+      const { app, repositorio } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const res = await request(app)
+        .patch('/pedidos/ped-manos-recibido/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'entregado' });
+
+      expect(res.status).toBe(409);
+      expect(res.body).toEqual({ error: expect.any(String) });
+
+      const pedido = (repositorio as RepositorioMemoria)
+        .obtenerEstado()
+        .pedidos.find((p) => p.id === 'ped-manos-recibido');
+      expect(pedido?.estado).toBe('recibido');
+      expect(pedido?.historialEstados).toHaveLength(1);
+    });
+
+    it('RF4-04: responde 409 al retroceder de preparado a recibido o avanzar desde entregado', async () => {
+      const { app, repositorio } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const resRetroceso = await request(app)
+        .patch('/pedidos/ped-manos-preparado/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'recibido' });
+
+      expect(resRetroceso.status).toBe(409);
+      expect(resRetroceso.body).toEqual({ error: expect.any(String) });
+
+      const resEntrega = await request(app)
+        .patch('/pedidos/ped-manos-preparado/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'entregado' });
+      expect(resEntrega.status).toBe(200);
+
+      for (const estadoInvalido of ['preparado', 'entregado', 'recibido']) {
+        const resDesdeEntregado = await request(app)
+          .patch('/pedidos/ped-manos-preparado/estado')
+          .set('Authorization', `Bearer ${tokenManos}`)
+          .send({ estado: estadoInvalido });
+
+        expect(resDesdeEntregado.status).toBe(409);
+        expect(resDesdeEntregado.body).toEqual({ error: expect.any(String) });
+      }
+
+      const pedido = (repositorio as RepositorioMemoria)
+        .obtenerEstado()
+        .pedidos.find((p) => p.id === 'ped-manos-preparado');
+      expect(pedido?.estado).toBe('entregado');
+      expect(pedido?.historialEstados).toHaveLength(3);
+    });
+
+    it('RF4-05: responde 400 cuando falta estado o está fuera del enum', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      for (const body of [{}, { estado: '' }, { estado: 'cancelado' }, { estado: 123 }]) {
+        const res = await request(app)
+          .patch('/pedidos/ped-manos-recibido/estado')
+          .set('Authorization', `Bearer ${tokenManos}`)
+          .send(body);
+
+        expect(res.status).toBe(400);
+        expect(res.body).toEqual({ error: expect.any(String) });
+      }
+    });
+
+    it('RF4-06: responde 403 cuando una cooperativa intenta cambiar el estado de un pedido de otra cooperativa', async () => {
+      const { app, repositorio } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const res = await request(app)
+        .patch('/pedidos/ped-tejedoras-recibido/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'preparado' });
+
+      expect(res.status).toBe(403);
+      expect(res.body).toEqual({ error: expect.any(String) });
+
+      const pedidoAjeno = (repositorio as RepositorioMemoria)
+        .obtenerEstado()
+        .pedidos.find((p) => p.id === 'ped-tejedoras-recibido');
+      expect(pedidoAjeno?.estado).toBe('recibido');
+      expect(pedidoAjeno?.historialEstados).toHaveLength(1);
+    });
+
+    it('RF4-08: responde 404 cuando el pedido no existe', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
+
+      const res = await request(app)
+        .patch('/pedidos/ped-inexistente/estado')
+        .set('Authorization', `Bearer ${tokenManos}`)
+        .send({ estado: 'preparado' });
+
+      expect(res.status).toBe(404);
+      expect(res.body).toEqual({ error: expect.any(String) });
+    });
+
+    it('responde 401 sin sesión y 403 si un comprador intenta cambiar el estado de un pedido', async () => {
+      const { app } = crearAppTest(crearSeedConPedidos());
+      const tokenComprador = await obtenerToken(app, 'lucia@comprador.com');
+
+      const resSinAuth = await request(app)
+        .patch('/pedidos/ped-manos-recibido/estado')
+        .send({ estado: 'preparado' });
+      expect(resSinAuth.status).toBe(401);
+      expect(resSinAuth.body).toEqual({ error: expect.any(String) });
+
+      const resComprador = await request(app)
+        .patch('/pedidos/ped-manos-recibido/estado')
+        .set('Authorization', `Bearer ${tokenComprador}`)
+        .send({ estado: 'preparado' });
+      expect(resComprador.status).toBe(403);
+      expect(resComprador.body).toEqual({ error: expect.any(String) });
     });
   });
 });
