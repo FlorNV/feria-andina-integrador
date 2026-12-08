@@ -36,7 +36,7 @@ export async function crearProducto(
   return repositorio.transaccion((datos) => {
     const existeCooperativa = datos.cooperativas.some((c) => c.id === cooperativaIdSesion);
     if (!existeCooperativa) {
-      throw new NoEncontrado('Cooperativa no encontrada');
+      throw new AccesoDenegado('La cooperativa de la sesión no es válida');
     }
 
     const ahora = new Date().toISOString();

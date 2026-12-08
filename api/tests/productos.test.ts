@@ -92,12 +92,15 @@ describe('RF2 · Catálogo público y ABM de productos con stock', () => {
       expect(typeof res.body.actualizadoEn).toBe('string');
     });
 
-    it('responde 400 ante nombre vacío, precio negativo, stock negativo o stock decimal', async () => {
+    it('responde 400 ante nombre vacío, campos faltantes, precio negativo o stock inválido', async () => {
       const { app } = crearAppTest();
       const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
 
-      const casosInvalidos = [
+      const casosInvalidos: Record<string, unknown>[] = [
         { nombre: '   ', precio: 1000, stock: 5 },
+        { precio: 1000, stock: 5 },
+        { nombre: 'Gorro', stock: 5 },
+        { nombre: 'Gorro', precio: 1000 },
         { nombre: 'Gorro', precio: -0.01, stock: 5 },
         { nombre: 'Gorro', precio: 1000, stock: -1 },
         { nombre: 'Gorro', precio: 1000, stock: 2.5 },
@@ -156,21 +159,35 @@ describe('RF2 · Catálogo público y ABM de productos con stock', () => {
       });
     });
 
-    it('responde 400 con precio o stock inválidos sin alterar el producto', async () => {
+    it('responde 400 con precio negativo, stock negativo/decimal o campos faltantes sin alterar el producto', async () => {
       const { app, repositorio } = crearAppTest();
       const tokenManos = await obtenerToken(app, 'rosa@manosdelaquebrada.com');
 
-      const res = await request(app)
-        .put('/productos/prod-manos-1')
-        .set('Authorization', `Bearer ${tokenManos}`)
-        .send({ nombre: 'Bufanda', precio: -10, stock: 5 });
+      const casosInvalidos: Record<string, unknown>[] = [
+        { nombre: 'Bufanda', precio: -10, stock: 5 },
+        { nombre: 'Bufanda', precio: 15000, stock: -1 },
+        { nombre: 'Bufanda', precio: 15000, stock: 1.5 },
+        { precio: 15000, stock: 5 },
+        { nombre: 'Bufanda', stock: 5 },
+        { nombre: 'Bufanda', precio: 15000 },
+      ];
 
-      expect(res.status).toBe(400);
+      for (const payload of casosInvalidos) {
+        const res = await request(app)
+          .put('/productos/prod-manos-1')
+          .set('Authorization', `Bearer ${tokenManos}`)
+          .send(payload);
+
+        expect(res.status).toBe(400);
+        expect(res.body).toEqual({ error: expect.any(String) });
+      }
 
       const actual = await repositorio.transaccion((d) =>
         d.productos.find((p) => p.id === 'prod-manos-1'),
       );
+      expect(actual?.nombre).toBe('Bufanda de llama');
       expect(actual?.precio).toBe(15000);
+      expect(actual?.stock).toBe(10);
     });
 
     it('responde 403 cuando una cooperativa intenta editar un producto ajeno', async () => {
