@@ -1,0 +1,117 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cabecera {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.titulo {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  margin-bottom: 0.75rem;
+  color: var(--color-texto);
+}
+
+.tituloSeccion {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  margin-bottom: 0.75rem;
+  color: var(--color-texto);
+}
+
+.bajada {
+  margin: 0 0 1.5rem;
+  max-width: 62ch;
+  font-size: 1rem;
+  color: var(--color-texto-secundario);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.botonPrimario,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  padding: 0 1.25rem;
+  border-radius: var(--radio-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transicion-rapida),
+    border-color var(--transicion-rapida),
+    color var(--transicion-rapida);
+}
+
+.botonPrimario {
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+  border: 1px solid var(--color-primario);
+}
+
+.botonPrimario:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonSecundario {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+}
+
+.botonSecundario:hover {
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto);
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.bloque,
+.panelSimple {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 1.25rem;
+}
+
+.subtitulo {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-texto);
+}
+
+.texto {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+  color: var(--color-texto-secundario);
+}
+
+.bloque .texto {
+  margin-bottom: 0;
+}
+
+@media (min-width: 720px) {
+  .cabecera {
+    padding: 2.25rem;
+  }
+
+  .resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}

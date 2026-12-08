@@ -1,0 +1,40 @@
+:root {
+  /* Paleta cálida andina (pensada para legibilidad bajo luz exterior en feria) */
+  --color-fondo: #faf6f0;
+  --color-superficie: #ffffff;
+  --color-superficie-suave: #f3ece2;
+  --color-borde: #e2d5c4;
+  --color-borde-fuerte: #c8b49b;
+
+  --color-texto: #231e1a;
+  --color-texto-secundario: #5a4e44;
+
+  --color-primario: #a84222;
+  --color-primario-hover: #8c3419;
+  --color-primario-suave: #f8e5dc;
+  --color-texto-sobre-primario: #ffffff;
+
+  --color-ok: #256042;
+  --color-ok-fondo: #e6f3ec;
+  --color-alerta: #9a5b0c;
+  --color-alerta-fondo: #fdf2df;
+  --color-error: #a61c1c;
+  --color-error-fondo: #fdeaea;
+
+  /* Tipografía */
+  --fuente-display: 'Fraunces', Georgia, serif;
+  --fuente-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Espaciado y forma */
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+
+  --sombra-suave: 0 2px 10px rgba(35, 30, 26, 0.06);
+  --sombra-media: 0 8px 24px rgba(35, 30, 26, 0.1);
+
+  --ancho-maximo: 1080px;
+  --altura-tactil: 44px;
+  --transicion-rapida: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
