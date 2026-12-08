@@ -5,7 +5,7 @@ import {
   type PayloadAction,
 } from '@reduxjs/toolkit';
 import { apiCliente, ErrorApi } from '../../servicios/api';
-import type { Cooperativa, Producto } from '../../tipos/api';
+import type { Cooperativa, Producto, ProductoInput, ProductoUpdate } from '../../tipos/api';
 import type { RootState } from '../index';
 import type { EstadoCarga } from './sesionSlice';
 
@@ -17,6 +17,9 @@ export interface EstadoCatalogo {
   productos: Producto[];
   estadoProductos: EstadoCarga;
   errorProductos: string | null;
+  estadoMutacion: EstadoCarga;
+  errorMutacion: string | null;
+  mensajeExito: string | null;
 }
 
 const estadoInicial: EstadoCatalogo = {
@@ -27,6 +30,9 @@ const estadoInicial: EstadoCatalogo = {
   productos: [],
   estadoProductos: 'inactivo',
   errorProductos: null,
+  estadoMutacion: 'inactivo',
+  errorMutacion: null,
+  mensajeExito: null,
 };
 
 export const cargarCooperativasThunk = createAsyncThunk<
@@ -59,6 +65,67 @@ export const cargarProductosCooperativaThunk = createAsyncThunk<
   }
 });
 
+export const crearProductoThunk = createAsyncThunk<
+  Producto,
+  ProductoInput,
+  { state: RootState; rejectValue: string }
+>('catalogo/crearProducto', async (datos, { getState, rejectWithValue }) => {
+  const token = getState().sesion.token;
+  if (!token) {
+    return rejectWithValue('Tenés que iniciar sesión como cooperativa.');
+  }
+
+  try {
+    return await apiCliente.crearProducto(datos, token);
+  } catch (error) {
+    if (error instanceof ErrorApi) {
+      return rejectWithValue(error.message);
+    }
+    return rejectWithValue('No se pudo publicar el producto.');
+  }
+});
+
+export const modificarProductoThunk = createAsyncThunk<
+  Producto,
+  { id: string; datos: ProductoUpdate },
+  { state: RootState; rejectValue: string }
+>('catalogo/modificarProducto', async ({ id, datos }, { getState, rejectWithValue }) => {
+  const token = getState().sesion.token;
+  if (!token) {
+    return rejectWithValue('Tenés que iniciar sesión como cooperativa.');
+  }
+
+  try {
+    return await apiCliente.modificarProducto(id, datos, token);
+  } catch (error) {
+    if (error instanceof ErrorApi) {
+      return rejectWithValue(error.message);
+    }
+    return rejectWithValue('No se pudo actualizar el producto.');
+  }
+});
+
+export const eliminarProductoThunk = createAsyncThunk<
+  string,
+  string,
+  { state: RootState; rejectValue: string }
+>('catalogo/eliminarProducto', async (id, { getState, rejectWithValue }) => {
+  const token = getState().sesion.token;
+  if (!token) {
+    return rejectWithValue('Tenés que iniciar sesión como cooperativa.');
+  }
+
+  try {
+    await apiCliente.eliminarProducto(id, token);
+    return id;
+  } catch (error) {
+    if (error instanceof ErrorApi) {
+      return rejectWithValue(error.message);
+    }
+    return rejectWithValue('No se pudo eliminar el producto.');
+  }
+});
+
 const catalogoSlice = createSlice({
   name: 'catalogo',
   initialState: estadoInicial,
@@ -66,6 +133,13 @@ const catalogoSlice = createSlice({
     seleccionarCooperativa(state, action: PayloadAction<string>) {
       state.cooperativaSeleccionadaId = action.payload;
       state.errorProductos = null;
+    },
+    limpiarFeedbackMutacion(state) {
+      state.errorMutacion = null;
+      state.mensajeExito = null;
+      if (state.estadoMutacion === 'error' || state.estadoMutacion === 'exito') {
+        state.estadoMutacion = 'inactivo';
+      }
     },
   },
   extraReducers: (builder) => {
@@ -100,11 +174,56 @@ const catalogoSlice = createSlice({
         state.estadoProductos = 'error';
         state.productos = [];
         state.errorProductos = action.payload ?? 'Error al cargar productos.';
+      })
+      .addCase(crearProductoThunk.pending, (state) => {
+        state.estadoMutacion = 'cargando';
+        state.errorMutacion = null;
+        state.mensajeExito = null;
+      })
+      .addCase(crearProductoThunk.fulfilled, (state, action) => {
+        state.estadoMutacion = 'exito';
+        state.productos.push(action.payload);
+        state.mensajeExito = 'Producto publicado correctamente.';
+      })
+      .addCase(crearProductoThunk.rejected, (state, action) => {
+        state.estadoMutacion = 'error';
+        state.errorMutacion = action.payload ?? 'Error al publicar producto.';
+      })
+      .addCase(modificarProductoThunk.pending, (state) => {
+        state.estadoMutacion = 'cargando';
+        state.errorMutacion = null;
+        state.mensajeExito = null;
+      })
+      .addCase(modificarProductoThunk.fulfilled, (state, action) => {
+        state.estadoMutacion = 'exito';
+        const indice = state.productos.findIndex((p) => p.id === action.payload.id);
+        if (indice !== -1) {
+          state.productos[indice] = action.payload;
+        }
+        state.mensajeExito = 'Producto actualizado correctamente.';
+      })
+      .addCase(modificarProductoThunk.rejected, (state, action) => {
+        state.estadoMutacion = 'error';
+        state.errorMutacion = action.payload ?? 'Error al actualizar producto.';
+      })
+      .addCase(eliminarProductoThunk.pending, (state) => {
+        state.estadoMutacion = 'cargando';
+        state.errorMutacion = null;
+        state.mensajeExito = null;
+      })
+      .addCase(eliminarProductoThunk.fulfilled, (state, action) => {
+        state.estadoMutacion = 'exito';
+        state.productos = state.productos.filter((p) => p.id !== action.payload);
+        state.mensajeExito = 'Producto dado de baja del catálogo.';
+      })
+      .addCase(eliminarProductoThunk.rejected, (state, action) => {
+        state.estadoMutacion = 'error';
+        state.errorMutacion = action.payload ?? 'Error al eliminar producto.';
       });
   },
 });
 
-export const { seleccionarCooperativa } = catalogoSlice.actions;
+export const { seleccionarCooperativa, limpiarFeedbackMutacion } = catalogoSlice.actions;
 export const catalogoReducer = catalogoSlice.reducer;
 
 // Selectores base y derivados
@@ -118,6 +237,9 @@ export const seleccionarErrorCooperativas = (state: RootState) =>
 export const seleccionarProductos = (state: RootState) => state.catalogo.productos;
 export const seleccionarEstadoProductos = (state: RootState) => state.catalogo.estadoProductos;
 export const seleccionarErrorProductos = (state: RootState) => state.catalogo.errorProductos;
+export const seleccionarEstadoMutacion = (state: RootState) => state.catalogo.estadoMutacion;
+export const seleccionarErrorMutacion = (state: RootState) => state.catalogo.errorMutacion;
+export const seleccionarMensajeExito = (state: RootState) => state.catalogo.mensajeExito;
 
 export const seleccionarCooperativaActiva = createSelector(
   [seleccionarCooperativas, seleccionarCooperativaId],

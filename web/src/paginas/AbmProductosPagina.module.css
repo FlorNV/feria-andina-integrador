@@ -1,0 +1,340 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.titulo {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--color-texto);
+}
+
+.bajada {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  max-width: 60ch;
+}
+
+.subtitulo {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: var(--color-texto);
+}
+
+.alertaExito {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-ok-fondo);
+  border: 1px solid var(--color-ok);
+  color: var(--color-ok);
+  font-weight: 600;
+}
+
+.alertaError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.disposicion {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.panelFormulario,
+.tarjetaAcceso {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.tarjetaAcceso {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filaDoble {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.etiqueta {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--altura-tactil);
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 1rem;
+}
+
+.input:focus {
+  border-color: var(--color-primario);
+}
+
+.inputError {
+  border-color: var(--color-error);
+}
+
+.mensajeErrorCampo {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.accionesFormulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.botonPrimario,
+.botonSecundario,
+.botonBaja,
+.botonPeligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  padding: 0 1.1rem;
+  border-radius: var(--radio-md);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion-rapida),
+    border-color var(--transicion-rapida),
+    color var(--transicion-rapida);
+}
+
+.botonPrimario {
+  background-color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonPrimario:hover:not(:disabled) {
+  background-color: var(--color-primario-hover);
+}
+
+.botonSecundario {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  color: var(--color-texto);
+}
+
+.botonSecundario:hover:not(:disabled) {
+  background-color: var(--color-superficie-suave);
+}
+
+.botonBaja {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.botonBaja:hover:not(:disabled) {
+  background-color: var(--color-error-fondo);
+}
+
+.botonPeligro {
+  background-color: var(--color-error);
+  border: 1px solid var(--color-error);
+  color: #ffffff;
+}
+
+.botonPeligro:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.botonPrimario:disabled,
+.botonSecundario:disabled,
+.botonBaja:disabled,
+.botonPeligro:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.panelListado {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabeceraListado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cabeceraListado .subtitulo {
+  margin: 0;
+}
+
+.resumenTexto {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.estadoInfo {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+}
+
+.cajaVacia {
+  padding: 1.5rem;
+  border-radius: var(--radio-md);
+  border: 1px dashed var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  text-align: center;
+}
+
+.textoVacio {
+  margin: 0;
+  color: var(--color-texto-secundario);
+}
+
+.listaProductos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.itemProducto {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 1.125rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.itemCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nombreProducto {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  color: var(--color-texto);
+}
+
+.descripcionProducto {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-texto-secundario);
+}
+
+.itemPie {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.precio {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.accionesItem,
+.confirmacionBaja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.textoConfirmar {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+@media (min-width: 520px) {
+  .filaDoble {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .encabezado {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .panelFormulario {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .disposicion {
+    grid-template-columns: minmax(320px, 390px) 1fr;
+  }
+}
