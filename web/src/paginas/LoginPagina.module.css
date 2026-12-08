@@ -1,0 +1,171 @@
+.contenedor {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.titulo {
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  margin-bottom: 0.5rem;
+  color: var(--color-texto);
+}
+
+.subtitulo {
+  margin: 0 0 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-texto-secundario);
+}
+
+.alertaError {
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.etiqueta {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--altura-tactil);
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 1rem;
+  transition: border-color var(--transicion-rapida);
+}
+
+.input:focus {
+  border-color: var(--color-primario);
+}
+
+.input:disabled {
+  background-color: var(--color-superficie-suave);
+  opacity: 0.75;
+}
+
+.inputError {
+  border-color: var(--color-error);
+}
+
+.grupoPassword {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inputPassword {
+  flex: 1;
+  min-width: 0;
+}
+
+.botonAlternar {
+  min-height: var(--altura-tactil);
+  padding: 0 0.9rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde-fuerte);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transicion-rapida);
+}
+
+.botonAlternar:hover:not(:disabled) {
+  background-color: var(--color-borde);
+}
+
+.ayuda {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-texto-secundario);
+}
+
+.mensajeCampoError {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.botonEnviar {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.25rem;
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transicion-rapida);
+}
+
+.botonEnviar:hover:not(:disabled) {
+  background-color: var(--color-primario-hover);
+}
+
+.botonEnviar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.pieFormulario {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+}
+
+.enlaceVolver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlaceVolver:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .tarjeta {
+    padding: 2rem;
+  }
+}
