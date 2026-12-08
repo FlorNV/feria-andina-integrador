@@ -69,6 +69,18 @@ export function obtenerCooperativaIdSesion(req: Request): string {
   return req.usuario.cooperativaId;
 }
 
+export function obtenerCompradorIdSesion(req: Request): string {
+  if (!req.usuario) {
+    throw new NoAutenticado('No autenticado');
+  }
+
+  if (req.usuario.rol !== 'comprador') {
+    throw new AccesoDenegado('Se requiere una sesión de comprador válida');
+  }
+
+  return req.usuario.id;
+}
+
 export function verificarPropiedadCooperativa(
   req: Request,
   cooperativaIdRecurso: string,

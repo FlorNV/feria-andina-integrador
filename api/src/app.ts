@@ -6,6 +6,7 @@ import { manejadorErrores } from './middleware/errores';
 import { noEncontrado } from './middleware/noEncontrado';
 import { authRutas } from './rutas/auth.rutas';
 import { healthRutas } from './rutas/health.rutas';
+import { pedidosRutas } from './rutas/pedidos.rutas';
 import { productosRutas } from './rutas/productos.rutas';
 
 export function crearApp(
@@ -28,6 +29,7 @@ export function crearApp(
   app.use(healthRutas());
   app.use(authRutas());
   app.use(productosRutas());
+  app.use(pedidosRutas());
   app.use(noEncontrado);
   app.use(manejadorErrores);
 
