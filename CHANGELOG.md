@@ -25,5 +25,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - RF4 Front Estados: slice `pedidosSlice` (`cargarPedidosThunk`, `cambiarEstadoPedidoThunk`) y pantalla `PedidosPagina` mobile-first con historial de fechas/horas, único botón de transición válida (`Marcar preparado` / `Marcar entregado`) y manejo de error `409` (#24).
 - RF5 Front Ventas: slice `ventasSlice` con selectores derivados de totales y pantalla `VentasPagina` mobile-first con filtros `desde`/`hasta` validados, resumen total, desglose por producto y por mes y estado vacío amigable (#25).
 
+### Fixed
+- `RepositorioJson`: evitada la reescritura en disco durante transacciones de solo lectura y preservado el salto de línea final `\n`, verificado primero con test de reproducción (`debug-error`).
+- QA Sprint 2 (#26): alineado el enum `PedidoEstadoInput` en `docs/openapi.yaml` (`[recibido, preparado, entregado]`) con el rechazo `409` ante retrocesos, y agregada verificación explícita de estado `cargando` en tests de `PanelCarrito`, `PedidosPagina` y `VentasPagina`.
+
+### Changed
+- Refactor seguro en `api/src/servicios/pedidos.servicio.ts` (`refactor-seguro`): extraídas funciones puras `validarItemsYCooperativa`, `verificarStockSuficiente` y `verificarTransicionEstado` sin alterar contratos públicos.
+
 ### Removed
 - Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).

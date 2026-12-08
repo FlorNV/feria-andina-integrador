@@ -96,4 +96,27 @@ describe('RepositorioJson', () => {
 
     await fs.rm(directorio, { recursive: true, force: true });
   });
+
+  it('no reescribe el archivo en transacciones de solo lectura y conserva salto de línea al escribir', async () => {
+    const directorio = await fs.mkdtemp(
+      path.join(os.tmpdir(), 'feria-andina-'),
+    );
+    const rutaTemporal = path.join(directorio, 'datos.json');
+    const contenidoInicial = `${JSON.stringify(crearSeedTest(), null, 2)}\n`;
+    await fs.writeFile(rutaTemporal, contenidoInicial, 'utf8');
+
+    const repositorio = new RepositorioJson(rutaTemporal);
+
+    const cantidad = await repositorio.transaccion((datos) => datos.cooperativas.length);
+    expect(cantidad).toBe(2);
+    expect(await fs.readFile(rutaTemporal, 'utf8')).toBe(contenidoInicial);
+
+    await repositorio.transaccion((datos) => {
+      datos.cooperativas.push({ id: 'coop-extra', nombre: 'Extra' });
+    });
+    const contenidoTrasEscritura = await fs.readFile(rutaTemporal, 'utf8');
+    expect(contenidoTrasEscritura.endsWith('\n')).toBe(true);
+
+    await fs.rm(directorio, { recursive: true, force: true });
+  });
 });

@@ -156,6 +156,20 @@ describe('RF4 Front · PedidosPagina y transiciones de estado', () => {
     expect(screen.queryByRole('button', { name: /marcar entregado/i })).not.toBeInTheDocument();
   });
 
+  it('muestra estado de carga mientras obtiene los pedidos y luego renderiza la lista', async () => {
+    let resolver: ((valor: Pedido[]) => void) | undefined;
+    const promesa = new Promise<Pedido[]>((resolve) => {
+      resolver = resolve;
+    });
+    vi.spyOn(apiCliente, 'listarPedidos').mockReturnValue(promesa);
+
+    renderizarPedidos('cooperativa');
+
+    expect(screen.getByRole('status')).toHaveTextContent(/cargando pedidos/i);
+    resolver?.([PEDIDO_RECIBIDO]);
+    expect(await screen.findByText('Bufanda de llama')).toBeInTheDocument();
+  });
+
   it('muestra estado vacío amigable cuando no hay pedidos', async () => {
     vi.spyOn(apiCliente, 'listarPedidos').mockResolvedValue([]);
 
