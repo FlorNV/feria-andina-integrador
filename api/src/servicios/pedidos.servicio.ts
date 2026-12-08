@@ -7,6 +7,7 @@ import {
 } from '../errores/errores';
 import type { RepositorioDatos } from '../repositorios/repositorio';
 import type {
+  EstadoDatos,
   EstadoPedido,
   ItemPedido,
   Pedido,
@@ -47,6 +48,59 @@ function redondearMoneda(valor: number): number {
   return Math.round(valor * 100) / 100;
 }
 
+function validarItemsYCooperativa(
+  datos: EstadoDatos,
+  entrada: PedidoDatosEntrada,
+): ItemConsolidado[] {
+  const existeCooperativa = datos.cooperativas.some(
+    (cooperativa) => cooperativa.id === entrada.cooperativaId,
+  );
+  if (!existeCooperativa) {
+    throw new NoEncontrado('Cooperativa no encontrada');
+  }
+
+  const itemsAcumulados = acumularCantidadesPorProducto(entrada.items);
+  const itemsValidados: ItemConsolidado[] = [];
+
+  for (const item of itemsAcumulados) {
+    const producto = datos.productos.find((p) => p.id === item.productoId);
+    if (!producto || !producto.activo) {
+      throw new NoEncontrado('Producto no encontrado');
+    }
+
+    if (producto.cooperativaId !== entrada.cooperativaId) {
+      throw new ErrorValidacion(
+        'Todos los productos del pedido deben pertenecer a la cooperativa indicada',
+      );
+    }
+
+    itemsValidados.push({ producto, cantidad: item.cantidad });
+  }
+
+  return itemsValidados;
+}
+
+function verificarStockSuficiente(items: readonly ItemConsolidado[]): void {
+  for (const { producto, cantidad } of items) {
+    if (producto.stock < cantidad) {
+      throw new Conflicto(
+        `Stock insuficiente para "${producto.nombre}" (disponible: ${producto.stock}, solicitado: ${cantidad})`,
+      );
+    }
+  }
+}
+
+function verificarTransicionEstado(
+  estadoActual: EstadoPedido,
+  nuevoEstado: EstadoPedido,
+): void {
+  if (TRANSICIONES_VALIDAS[estadoActual] !== nuevoEstado) {
+    throw new Conflicto(
+      `Transición de estado inválida: "${estadoActual}" → "${nuevoEstado}"`,
+    );
+  }
+}
+
 /**
  * Crea y confirma un pedido verificando existencia, estado activo, pertenencia
  * a la cooperativa y stock suficiente de todos los ítems antes de descontar.
@@ -57,40 +111,8 @@ export async function crearPedido(
   entrada: PedidoDatosEntrada,
 ): Promise<Pedido> {
   return repositorio.transaccion((datos) => {
-    const existeCooperativa = datos.cooperativas.some(
-      (cooperativa) => cooperativa.id === entrada.cooperativaId,
-    );
-    if (!existeCooperativa) {
-      throw new NoEncontrado('Cooperativa no encontrada');
-    }
-
-    const itemsAcumulados = acumularCantidadesPorProducto(entrada.items);
-    const itemsValidados: ItemConsolidado[] = [];
-
-    // Verificar existencia, estado activo y pertenencia antes de validar stock o mutar
-    for (const item of itemsAcumulados) {
-      const producto = datos.productos.find((p) => p.id === item.productoId);
-      if (!producto || !producto.activo) {
-        throw new NoEncontrado('Producto no encontrado');
-      }
-
-      if (producto.cooperativaId !== entrada.cooperativaId) {
-        throw new ErrorValidacion(
-          'Todos los productos del pedido deben pertenecer a la cooperativa indicada',
-        );
-      }
-
-      itemsValidados.push({ producto, cantidad: item.cantidad });
-    }
-
-    // Verificar stock de TODOS los ítems antes de descontar ninguno
-    for (const { producto, cantidad } of itemsValidados) {
-      if (producto.stock < cantidad) {
-        throw new Conflicto(
-          `Stock insuficiente para "${producto.nombre}" (disponible: ${producto.stock}, solicitado: ${cantidad})`,
-        );
-      }
-    }
+    const itemsValidados = validarItemsYCooperativa(datos, entrada);
+    verificarStockSuficiente(itemsValidados);
 
     const ahora = new Date().toISOString();
     const itemsPedido: ItemPedido[] = itemsValidados.map(({ producto, cantidad }) => {
@@ -172,11 +194,7 @@ export async function cambiarEstadoPedido(
       throw new AccesoDenegado('No tenés permisos sobre pedidos de otra cooperativa');
     }
 
-    if (TRANSICIONES_VALIDAS[pedido.estado] !== nuevoEstado) {
-      throw new Conflicto(
-        `Transición de estado inválida: "${pedido.estado}" → "${nuevoEstado}"`,
-      );
-    }
+    verificarTransicionEstado(pedido.estado, nuevoEstado);
 
     const ahora = new Date().toISOString();
     pedido.estado = nuevoEstado;

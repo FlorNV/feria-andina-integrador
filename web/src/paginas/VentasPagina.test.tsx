@@ -63,10 +63,17 @@ describe('RF5 Front · VentasPagina', () => {
     vi.restoreAllMocks();
   });
 
-  it('muestra totales derivados, desglose por producto y desglose por mes', async () => {
-    vi.spyOn(apiCliente, 'obtenerVentas').mockResolvedValue(VENTAS_MOCK);
+  it('muestra estado de carga mientras obtiene ventas y luego muestra totales y desgloses', async () => {
+    let resolver: ((valor: VentasResponse) => void) | undefined;
+    const promesa = new Promise<VentasResponse>((resolve) => {
+      resolver = resolve;
+    });
+    vi.spyOn(apiCliente, 'obtenerVentas').mockReturnValue(promesa);
 
     renderizarVentas('cooperativa');
+
+    expect(screen.getByRole('status')).toHaveTextContent(/cargando resumen de ventas/i);
+    resolver?.(VENTAS_MOCK);
 
     expect(await screen.findByText('Bufanda de llama')).toBeInTheDocument();
     expect(screen.getByText('Gorro de oveja')).toBeInTheDocument();

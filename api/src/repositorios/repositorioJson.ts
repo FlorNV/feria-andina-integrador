@@ -14,9 +14,14 @@ export class RepositorioJson implements RepositorioDatos {
 
     const operacion = this.cola.then(async () => {
       const datos = await this.leer();
+      const serializadoAntes = JSON.stringify(datos, null, 2);
       const copia = structuredClone(datos);
       resultado = await fn(copia);
-      await this.escribirAtomico(copia);
+      const serializadoDespues = JSON.stringify(copia, null, 2);
+
+      if (serializadoDespues !== serializadoAntes) {
+        await this.escribirAtomico(serializadoDespues);
+      }
     });
 
     this.cola = operacion.catch(() => undefined);
@@ -29,9 +34,9 @@ export class RepositorioJson implements RepositorioDatos {
     return JSON.parse(contenido) as EstadoDatos;
   }
 
-  private async escribirAtomico(datos: EstadoDatos): Promise<void> {
+  private async escribirAtomico(contenidoSerializado: string): Promise<void> {
     const temporal = `${this.rutaArchivo}.tmp`;
-    await fs.writeFile(temporal, JSON.stringify(datos, null, 2), 'utf8');
+    await fs.writeFile(temporal, `${contenidoSerializado}\n`, 'utf8');
     await fs.rename(temporal, this.rutaArchivo);
   }
 }

@@ -550,8 +550,8 @@ components:
       properties:
         estado:
           type: string
-          enum: [preparado, entregado]
-          description: Siguiente estado válido; transición inválida → 409.
+          enum: [recibido, preparado, entregado]
+          description: Estado destino del dominio; solo avanzan recibido → preparado → entregado, cualquier salto o retroceso responde 409.
     VentaProducto:
       type: object
       required: [productoId, nombre, cantidad, total]

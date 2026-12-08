@@ -101,7 +101,11 @@ describe('RF3 Front · Carrito y confirmación con límite de stock (409)', () =
       creadoEn: '2026-12-08T16:00:00.000Z',
       actualizadoEn: '2026-12-08T16:00:00.000Z',
     };
-    const crearPedidoSpy = vi.spyOn(apiCliente, 'crearPedido').mockResolvedValue(pedidoCreado);
+    let resolverPedido: ((valor: Pedido) => void) | undefined;
+    const promesaPedido = new Promise<Pedido>((resolve) => {
+      resolverPedido = resolve;
+    });
+    const crearPedidoSpy = vi.spyOn(apiCliente, 'crearPedido').mockReturnValue(promesaPedido);
 
     renderizarConCarrito();
 
@@ -113,6 +117,9 @@ describe('RF3 Front · Carrito y confirmación con límite de stock (409)', () =
     expect(screen.getByRole('button', { name: /sumar una unidad de bufanda de llama/i })).toBeDisabled();
 
     await user.click(screen.getByRole('button', { name: /confirmar pedido/i }));
+
+    expect(screen.getByRole('button', { name: /confirmando pedido/i })).toBeDisabled();
+    resolverPedido?.(pedidoCreado);
 
     expect(crearPedidoSpy).toHaveBeenCalledWith(
       {
