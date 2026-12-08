@@ -3,6 +3,7 @@ import { Layout } from './componentes/Layout';
 import { AbmProductosPagina } from './paginas/AbmProductosPagina';
 import { CatalogoPagina } from './paginas/CatalogoPagina';
 import { LoginPagina } from './paginas/LoginPagina';
+import { PedidosPagina } from './paginas/PedidosPagina';
 import { useAppSelector } from './store/hooks';
 import {
   seleccionarEsCooperativa,
@@ -37,6 +38,12 @@ function VistaPanel() {
               Gestionar productos y stock
             </Link>
           )}
+          <Link
+            to="/panel/pedidos"
+            className={esCooperativa ? estilos.botonSecundario : estilos.botonPrimario}
+          >
+            {esCooperativa ? 'Pedidos recibidos' : 'Ver mis pedidos'}
+          </Link>
           <Link to="/" className={estilos.botonSecundario}>
             Ver catálogo
           </Link>
@@ -54,6 +61,7 @@ export function App() {
         <Route path="/ingresar" element={<LoginPagina />} />
         <Route path="/panel" element={<VistaPanel />} />
         <Route path="/panel/productos" element={<AbmProductosPagina />} />
+        <Route path="/panel/pedidos" element={<PedidosPagina />} />
         <Route path="*" element={<CatalogoPagina />} />
       </Routes>
     </Layout>

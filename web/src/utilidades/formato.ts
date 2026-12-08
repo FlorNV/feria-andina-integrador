@@ -7,3 +7,15 @@ export function formatearPrecioArs(monto: number): string {
     maximumFractionDigits: 2,
   }).format(monto);
 }
+
+export function formatearFechaHora(iso: string): string {
+  const fecha = new Date(iso);
+  if (Number.isNaN(fecha.getTime())) {
+    return iso;
+  }
+
+  return new Intl.DateTimeFormat('es-AR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(fecha);
+}

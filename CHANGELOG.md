@@ -22,6 +22,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - RF5 Back: endpoint `GET /ventas` exclusivo para rol `cooperativa` con agregación tipada en repositorio por producto (incluyendo bajas lógicas) y por mes (`YYYY-MM`) según fecha de cambio a `entregado`, filtros inclusivos `desde`/`hasta` validados (`400` ante fechas inexistentes o rango invertido) y aislamiento estricto por sesión (#22).
 - RF2 Front ABM: pantalla `AbmProductosPagina` exclusiva para cooperativas con alta, edición, confirmación inline de baja, validación local y thunks Redux (`crearProductoThunk`, `modificarProductoThunk`, `eliminarProductoThunk`) (#17).
 - RF3 Front Carrito: slice `carritoSlice` con thunk `confirmarPedidoThunk`, límites de stock en UI, prevención de mezcla de cooperativas, `PanelCarrito` mobile-first y manejo de error `409` con recarga automática del catálogo (#23).
+- RF4 Front Estados: slice `pedidosSlice` (`cargarPedidosThunk`, `cambiarEstadoPedidoThunk`) y pantalla `PedidosPagina` mobile-first con historial de fechas/horas, único botón de transición válida (`Marcar preparado` / `Marcar entregado`) y manejo de error `409` (#24).
 
 ### Removed
 - Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).
