@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "cooperativas": [
+    {
+      "id": "coop-manos",
+      "nombre": "Manos de la Quebrada"
+    },
+    {
+      "id": "coop-tejedoras",
+      "nombre": "Tejedoras del Norte"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "user-coop-manos",
+      "nombre": "Rosa Vilte",
+      "email": "rosa@manosdelaquebrada.com",
+      "passwordHash": "scrypt$66657269612d616e64696e612d736565642d6d616e6f73$c339313a610c812e006578bf54f5c29e598e4db632e9fa949c93f23c872e06622859a987693c9d108a6ee210bde1cd4fa03c4e7da6cd9615b108ce39b8f112fc",
+      "rol": "cooperativa",
+      "cooperativaId": "coop-manos"
+    },
+    {
+      "id": "user-coop-tejedoras",
+      "nombre": "Marta Quispe",
+      "email": "marta@tejedorasdelnorte.com",
+      "passwordHash": "scrypt$66657269612d616e64696e612d736565642d74656a65646f726173$3741104f2f38818b92a25237aa45cc484509415b255db47fbb4acfa9f1d4411bb06db41322f0d1b78eecaf3f20972860f4ed63aeabb17f8f63f64bef6197c9e7",
+      "rol": "cooperativa",
+      "cooperativaId": "coop-tejedoras"
+    },
+    {
+      "id": "user-comprador-1",
+      "nombre": "Lucía Gómez",
+      "email": "lucia@comprador.com",
+      "passwordHash": "scrypt$66657269612d616e64696e612d736565642d636f6d707261646f72$e9bb93ae0bad749759d25ef78a166821051dba10c72bfee084f42e8457f9daa029c131b9575a91f299bca00c6d2845000e11a55ec2d08744304aa790f6380926",
+      "rol": "comprador"
+    }
+  ],
+  "productos": [
+    {
+      "id": "prod-manos-1",
+      "cooperativaId": "coop-manos",
+      "nombre": "Bufanda de llama",
+      "descripcion": "Tejido artesanal",
+      "precio": 15000,
+      "stock": 10,
+      "activo": true,
+      "creadoEn": "2026-01-01T00:00:00.000Z",
+      "actualizadoEn": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-manos-2",
+      "cooperativaId": "coop-manos",
+      "nombre": "Gorro de oveja",
+      "descripcion": "Abrigo de invierno",
+      "precio": 8500,
+      "stock": 25,
+      "activo": true,
+      "creadoEn": "2026-01-01T00:00:00.000Z",
+      "actualizadoEn": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-tejedoras-1",
+      "cooperativaId": "coop-tejedoras",
+      "nombre": "Manta tejida",
+      "descripcion": "Manta de lana",
+      "precio": 30000,
+      "stock": 5,
+      "activo": true,
+      "creadoEn": "2026-01-01T00:00:00.000Z",
+      "actualizadoEn": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-tejedoras-2",
+      "cooperativaId": "coop-tejedoras",
+      "nombre": "Alfombra andina",
+      "descripcion": "Alfombra artesanal",
+      "precio": 22000,
+      "stock": 8,
+      "activo": true,
+      "creadoEn": "2026-01-01T00:00:00.000Z",
+      "actualizadoEn": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "pedidos": [],
+  "sesiones": []
+}
