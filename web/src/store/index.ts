@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { catalogoReducer } from './slices/catalogoSlice';
 import { sesionReducer } from './slices/sesionSlice';
 
 export function crearStore() {
   return configureStore({
     reducer: {
       sesion: sesionReducer,
+      catalogo: catalogoReducer,
     },
   });
 }

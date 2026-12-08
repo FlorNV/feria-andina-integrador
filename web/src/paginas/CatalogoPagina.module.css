@@ -1,0 +1,267 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.encabezado {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.encabezadoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.titulo {
+  font-size: clamp(1.625rem, 4.5vw, 2.25rem);
+  margin: 0;
+  color: var(--color-texto);
+}
+
+.bajada {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-texto-secundario);
+  font-size: 0.95rem;
+}
+
+.accionesEncabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.botonAccion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  padding: 0 1.2rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+  border: 1px solid var(--color-primario);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transicion-rapida);
+}
+
+.botonAccion:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto-sobre-primario);
+}
+
+.bloqueCooperativas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.etiquetaSeccion {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--color-texto);
+}
+
+.listaCooperativas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.botonCooperativa {
+  min-height: var(--altura-tactil);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radio-pill);
+  border: 1px solid var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion-rapida),
+    border-color var(--transicion-rapida),
+    color var(--transicion-rapida);
+}
+
+.botonCooperativa:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.botonCooperativaActiva {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonCooperativaActiva:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.bloqueProductos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.barraProductos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tituloCooperativa {
+  margin: 0;
+  font-size: 1.375rem;
+  color: var(--color-texto);
+}
+
+.resumenTexto {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.estadoInfo {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.alertaError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.botonReintentar {
+  min-height: var(--altura-tactil);
+  padding: 0 1rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-error);
+  background-color: var(--color-superficie);
+  color: var(--color-error);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botonReintentar:hover {
+  background-color: var(--color-error-fondo);
+}
+
+.cajaVacia {
+  padding: 1.5rem;
+  border-radius: var(--radio-md);
+  border: 1px dashed var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  text-align: center;
+}
+
+.estadoVacio,
+.textoVacio {
+  margin: 0;
+  color: var(--color-texto-secundario);
+}
+
+.grillaProductos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.tarjetaProducto {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 1.125rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tarjetaCuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tarjetaCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nombreProducto {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--color-texto);
+}
+
+.descripcionProducto {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-texto-secundario);
+}
+
+.tarjetaPie {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.precio {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+@media (min-width: 640px) {
+  .encabezado {
+    padding: 1.75rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grillaProductos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .grillaProductos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,34 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radio-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.disponible {
+  background-color: var(--color-ok-fondo);
+  color: var(--color-ok);
+}
+
+.pocoStock {
+  background-color: var(--color-alerta-fondo);
+  color: var(--color-alerta);
+}
+
+.sinStock {
+  background-color: var(--color-error-fondo);
+  color: var(--color-error);
+}

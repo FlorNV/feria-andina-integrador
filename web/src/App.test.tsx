@@ -2,8 +2,9 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { apiCliente } from './servicios/api';
 import { crearStore } from './store';
 import { establecerSesion } from './store/slices/sesionSlice';
 
@@ -24,15 +25,21 @@ function renderizarApp(rutaInicial = '/', store = crearStore()) {
 }
 
 describe('App base de Feria Andina', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('renderiza landmarks accesibles y permite navegar a Ingresar', async () => {
     const user = userEvent.setup();
+    vi.spyOn(apiCliente, 'listarCooperativas').mockResolvedValue([]);
+
     renderizarApp('/');
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: /navegación principal/i })).toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 1, name: /pedidos claros y stock al día/i }),
+      screen.getByRole('heading', { level: 1, name: /catálogo de la feria/i }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /^ingresar$/i }));
@@ -43,12 +50,14 @@ describe('App base de Feria Andina', () => {
 
     await user.click(screen.getByRole('link', { name: /volver al catálogo público/i }));
     expect(
-      screen.getByRole('heading', { level: 1, name: /pedidos claros y stock al día/i }),
+      screen.getByRole('heading', { level: 1, name: /catálogo de la feria/i }),
     ).toBeInTheDocument();
   });
 
   it('muestra la navegación por rol cuando hay sesión activa y permite cerrarla', async () => {
     const user = userEvent.setup();
+    vi.spyOn(apiCliente, 'listarCooperativas').mockResolvedValue([]);
+
     const store = crearStore();
     store.dispatch(
       establecerSesion({
