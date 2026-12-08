@@ -6,6 +6,7 @@ import { manejadorErrores } from './middleware/errores';
 import { noEncontrado } from './middleware/noEncontrado';
 import { authRutas } from './rutas/auth.rutas';
 import { healthRutas } from './rutas/health.rutas';
+import { productosRutas } from './rutas/productos.rutas';
 
 export function crearApp(
   repositorio: RepositorioDatos,
@@ -26,6 +27,7 @@ export function crearApp(
   app.use(express.json());
   app.use(healthRutas());
   app.use(authRutas());
+  app.use(productosRutas());
   app.use(noEncontrado);
   app.use(manejadorErrores);
 
