@@ -1,0 +1,18 @@
+# Changelog
+
+Todos los cambios relevantes de **Feria Andina** se documentan en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las convenciones de commits del proyecto.
+
+## [Unreleased]
+
+### Added
+- Base documental unificada (`AGENTS.md`, `README.md`, `docs/plan.md`) y 7 skills alineadas a persistencia JSON (`api/data/datos.json`) y contrato `docs/openapi.yaml` (PR #30).
+- Pipeline de CI en GitHub Actions (`lint-y-tests`) con protección de `main` activa (#19).
+- Contrato OpenAPI 3.0 completo (`docs/openapi.yaml`), base ejecutable de `api/` con Express + TypeScript estricto, repositorio tipado, seed inicial `api/data/datos.json`, CORS y endpoint `GET /health` con tests (#10, PR #31).
+- Matriz de casos de prueba felices y borde RF1–RF5 y auditoría de discrepancias en `docs/qa-matriz.md` (#12, PR #32).
+- Base ejecutable de `web/` (Vite + React + TypeScript estricto + Redux Toolkit + React Router + CSS Modules + Vitest + Testing Library), tipos alineados 1 a 1 con `docs/openapi.yaml`, cliente HTTP centralizado y diseño base mobile-first (#11).
+- Plantillas iniciales de trazabilidad de IA: `docs/bitacora.md`, `docs/impacto.md` y `CHANGELOG.md` (#11).
+
+### Removed
+- Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).

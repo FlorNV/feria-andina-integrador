@@ -1,0 +1,180 @@
+.contenedor {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.saltarContenido {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--radio-sm) 0;
+}
+
+.saltarContenido:focus {
+  left: 0;
+}
+
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.encabezadoInterior {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  color: var(--color-texto);
+  min-height: var(--altura-tactil);
+}
+
+.isotipo {
+  color: var(--color-primario);
+  flex-shrink: 0;
+}
+
+.marcaTexto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marcaNombre {
+  font-family: var(--fuente-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.marcaSub {
+  font-size: 0.75rem;
+  color: var(--color-texto-secundario);
+}
+
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.enlace,
+.enlacePrimario,
+.botonSalir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  padding: 0 0.95rem;
+  border-radius: var(--radio-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion-rapida),
+    color var(--transicion-rapida),
+    border-color var(--transicion-rapida);
+}
+
+.enlace {
+  color: var(--color-texto);
+  border: 1px solid transparent;
+}
+
+.enlace:hover {
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto);
+}
+
+.enlaceActivo {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+  border-color: var(--color-borde-fuerte);
+}
+
+.enlacePrimario {
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+  border: 1px solid var(--color-primario);
+}
+
+.enlacePrimario:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto-sobre-primario);
+}
+
+.enlacePrimario.enlaceActivo {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto-sobre-primario);
+  border-color: var(--color-primario-hover);
+}
+
+.botonSalir {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+}
+
+.botonSalir:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.principal {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+.pie {
+  border-top: 1px solid var(--color-borde);
+  background-color: var(--color-superficie-suave);
+}
+
+.pieInterior {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.pieTexto {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
+
+@media (min-width: 640px) {
+  .encabezadoInterior {
+    padding: 0.875rem 1.5rem;
+  }
+
+  .principal {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .pieInterior {
+    padding: 1.25rem 1.5rem;
+  }
+}
