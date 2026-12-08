@@ -14,6 +14,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - Base ejecutable de `web/` (Vite + React + TypeScript estricto + Redux Toolkit + React Router + CSS Modules + Vitest + Testing Library), tipos alineados 1 a 1 con `docs/openapi.yaml`, cliente HTTP centralizado y diseño base mobile-first (#11).
 - Plantillas iniciales de trazabilidad de IA: `docs/bitacora.md`, `docs/impacto.md` y `CHANGELOG.md` (#11).
 - RF1 Back: endpoints `POST /auth/login` y `GET /auth/me` con verificación `scrypt` (`timingSafeEqual`), sesiones en memoria y middlewares de control de acceso por rol y `cooperativaId` (#13).
+- RF2 Back: catálogo público (`GET /cooperativas`, `GET /cooperativas/:cooperativaId/productos`) y ABM de productos con stock (`POST/PUT/DELETE /productos`) con aislamiento por cooperativa y baja lógica cuando existen pedidos (#15).
 
 ### Removed
 - Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).
