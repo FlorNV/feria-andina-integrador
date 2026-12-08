@@ -1,11 +1,28 @@
 import { randomUUID } from 'node:crypto';
-import { Conflicto, ErrorValidacion, NoEncontrado } from '../errores/errores';
+import {
+  AccesoDenegado,
+  Conflicto,
+  ErrorValidacion,
+  NoEncontrado,
+} from '../errores/errores';
 import type { RepositorioDatos } from '../repositorios/repositorio';
-import type { ItemPedido, Pedido, Producto } from '../tipos/dominio';
+import type {
+  EstadoPedido,
+  ItemPedido,
+  Pedido,
+  Producto,
+  UsuarioPublico,
+} from '../tipos/dominio';
 import type {
   ItemPedidoEntrada,
   PedidoDatosEntrada,
 } from '../validaciones/pedidos.validacion';
+
+const TRANSICIONES_VALIDAS: Record<EstadoPedido, EstadoPedido | null> = {
+  recibido: 'preparado',
+  preparado: 'entregado',
+  entregado: null,
+};
 
 interface ItemConsolidado {
   producto: Producto;
@@ -107,5 +124,65 @@ export async function crearPedido(
 
     datos.pedidos.push(nuevoPedido);
     return structuredClone(nuevoPedido);
+  });
+}
+
+/**
+ * Lista los pedidos visibles según el rol autenticado: solo los propios de la
+ * cooperativa o del comprador en sesión.
+ */
+export async function listarPedidosPorUsuario(
+  repositorio: RepositorioDatos,
+  usuario: UsuarioPublico,
+): Promise<Pedido[]> {
+  return repositorio.transaccion((datos) => {
+    if (usuario.rol === 'cooperativa') {
+      if (!usuario.cooperativaId) {
+        throw new AccesoDenegado('Se requiere una sesión de cooperativa válida');
+      }
+
+      return datos.pedidos
+        .filter((pedido) => pedido.cooperativaId === usuario.cooperativaId)
+        .map((pedido) => structuredClone(pedido));
+    }
+
+    return datos.pedidos
+      .filter((pedido) => pedido.compradorId === usuario.id)
+      .map((pedido) => structuredClone(pedido));
+  });
+}
+
+/**
+ * Cambia el estado de un pedido propio de la cooperativa respetando estrictamente
+ * la secuencia recibido -> preparado -> entregado y registrando historialEstados.
+ */
+export async function cambiarEstadoPedido(
+  repositorio: RepositorioDatos,
+  cooperativaIdSesion: string,
+  pedidoId: string,
+  nuevoEstado: EstadoPedido,
+): Promise<Pedido> {
+  return repositorio.transaccion((datos) => {
+    const pedido = datos.pedidos.find((p) => p.id === pedidoId);
+    if (!pedido) {
+      throw new NoEncontrado('Pedido no encontrado');
+    }
+
+    if (pedido.cooperativaId !== cooperativaIdSesion) {
+      throw new AccesoDenegado('No tenés permisos sobre pedidos de otra cooperativa');
+    }
+
+    if (TRANSICIONES_VALIDAS[pedido.estado] !== nuevoEstado) {
+      throw new Conflicto(
+        `Transición de estado inválida: "${pedido.estado}" → "${nuevoEstado}"`,
+      );
+    }
+
+    const ahora = new Date().toISOString();
+    pedido.estado = nuevoEstado;
+    pedido.actualizadoEn = ahora;
+    pedido.historialEstados.push({ estado: nuevoEstado, fecha: ahora });
+
+    return structuredClone(pedido);
   });
 }

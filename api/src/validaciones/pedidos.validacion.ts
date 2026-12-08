@@ -1,4 +1,5 @@
 import { ErrorValidacion } from '../errores/errores';
+import type { EstadoPedido } from '../tipos/dominio';
 
 export interface ItemPedidoEntrada {
   productoId: string;
@@ -8,6 +9,32 @@ export interface ItemPedidoEntrada {
 export interface PedidoDatosEntrada {
   cooperativaId: string;
   items: ItemPedidoEntrada[];
+}
+
+const ESTADOS_PEDIDO: readonly EstadoPedido[] = ['recibido', 'preparado', 'entregado'];
+
+function esEstadoPedido(valor: string): valor is EstadoPedido {
+  return (ESTADOS_PEDIDO as readonly string[]).includes(valor);
+}
+
+export function validarCambioEstadoEntrada(body: unknown): EstadoPedido {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    throw new ErrorValidacion('El cuerpo de la petición debe ser un objeto JSON');
+  }
+
+  const { estado } = body as Record<string, unknown>;
+  if (typeof estado !== 'string') {
+    throw new ErrorValidacion('El campo estado es obligatorio');
+  }
+
+  const estadoLimpio = estado.trim();
+  if (!esEstadoPedido(estadoLimpio)) {
+    throw new ErrorValidacion(
+      'El campo estado debe ser uno de: recibido, preparado, entregado',
+    );
+  }
+
+  return estadoLimpio;
 }
 
 export function validarPedidoEntrada(body: unknown): PedidoDatosEntrada {
