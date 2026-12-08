@@ -74,3 +74,21 @@ export interface EstadoDatos {
   pedidos: Pedido[];
   sesiones: Sesion[];
 }
+
+export interface VentaProducto {
+  productoId: string;
+  nombre: string;
+  cantidad: number;
+  total: number;
+}
+
+export interface VentaMes {
+  mes: string;
+  cantidad: number;
+  total: number;
+}
+
+export interface VentasResponse {
+  porProducto: VentaProducto[];
+  porMes: VentaMes[];
+}
