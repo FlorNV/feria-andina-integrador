@@ -237,14 +237,43 @@
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-borde);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.625rem;
 }
 
 .precio {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-texto);
+}
+
+.botonAgregar {
+  min-height: var(--altura-tactil);
+  padding: 0 0.95rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-primario);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion-rapida),
+    color var(--transicion-rapida);
+}
+
+.botonAgregar:hover:not(:disabled) {
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonAgregar:disabled {
+  border-color: var(--color-borde);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+  cursor: not-allowed;
 }
 
 @media (min-width: 640px) {

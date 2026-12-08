@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { carritoReducer } from './slices/carritoSlice';
 import { catalogoReducer } from './slices/catalogoSlice';
 import { sesionReducer } from './slices/sesionSlice';
 
@@ -7,6 +8,7 @@ export function crearStore() {
     reducer: {
       sesion: sesionReducer,
       catalogo: catalogoReducer,
+      carrito: carritoReducer,
     },
   });
 }
