@@ -1,0 +1,276 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.titulo {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--color-texto);
+}
+
+.bajada {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  max-width: 62ch;
+}
+
+.subtitulo {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: var(--color-texto);
+}
+
+.tarjetaAcceso {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.barraFiltros {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.125rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+  align-items: end;
+}
+
+.campoFecha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.etiqueta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.inputFecha {
+  width: 100%;
+  min-height: var(--altura-tactil);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.accionesFiltro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.botonPrimario,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-tactil);
+  padding: 0 1.1rem;
+  border-radius: var(--radio-md);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion-rapida);
+}
+
+.botonPrimario {
+  background-color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonPrimario:hover:not(:disabled) {
+  background-color: var(--color-primario-hover);
+}
+
+.botonSecundario {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  color: var(--color-texto);
+}
+
+.botonSecundario:hover:not(:disabled) {
+  background-color: var(--color-superficie-suave);
+}
+
+.alertaError {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.estadoInfo {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+}
+
+.cajaVacia {
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radio-md);
+  border: 1px dashed var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  text-align: center;
+}
+
+.textoVacio {
+  margin: 0;
+  color: var(--color-texto-secundario);
+}
+
+.tarjetasResumen {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+
+.tarjetaMetrica {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.125rem 1.25rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metricaLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.metricaValor {
+  font-family: var(--fuente-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--color-texto);
+}
+
+.grillaReportes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.bloqueReporte {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.listaFilas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filaReporte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filaCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.filaNombre {
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.codigoMes {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--color-texto-secundario);
+}
+
+.filaMonto {
+  color: var(--color-texto);
+}
+
+.filaDetalle {
+  font-size: 0.8125rem;
+  color: var(--color-texto-secundario);
+}
+
+.filaUnidades {
+  font-weight: 600;
+}
+
+.barraFondo {
+  height: 8px;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-superficie-suave);
+  overflow: hidden;
+}
+
+.barraRelleno {
+  height: 100%;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-primario);
+  transition: width var(--transicion-rapida);
+}
+
+.barraMes {
+  background-color: var(--color-ok);
+}
+
+@media (min-width: 560px) {
+  .tarjetasResumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .barraFiltros {
+    grid-template-columns: 1fr 1fr auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .encabezado {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 860px) {
+  .grillaReportes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
