@@ -16,6 +16,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - RF1 Back: endpoints `POST /auth/login` y `GET /auth/me` con verificación `scrypt` (`timingSafeEqual`), sesiones en memoria y middlewares de control de acceso por rol y `cooperativaId` (#13).
 - RF2 Back: catálogo público (`GET /cooperativas`, `GET /cooperativas/:cooperativaId/productos`) y ABM de productos con stock (`POST/PUT/DELETE /productos`) con aislamiento por cooperativa y baja lógica cuando existen pedidos (#15).
 - RF1 Front: pantalla de login accesible mobile-first (`LoginPagina`), thunk `iniciarSesionThunk` con estados de carga/éxito/error, selectores derivados por rol y protección de `/panel` (#14).
+- RF2 Front Catálogo: slice `catalogoSlice` con thunks y selectores derivados, componente `BadgeStock` y pantalla pública mobile-first `CatalogoPagina` con estados carga/vacío/error (#16).
 
 ### Removed
 - Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).
