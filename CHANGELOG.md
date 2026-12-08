@@ -24,6 +24,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - RF3 Front Carrito: slice `carritoSlice` con thunk `confirmarPedidoThunk`, límites de stock en UI, prevención de mezcla de cooperativas, `PanelCarrito` mobile-first y manejo de error `409` con recarga automática del catálogo (#23).
 - RF4 Front Estados: slice `pedidosSlice` (`cargarPedidosThunk`, `cambiarEstadoPedidoThunk`) y pantalla `PedidosPagina` mobile-first con historial de fechas/horas, único botón de transición válida (`Marcar preparado` / `Marcar entregado`) y manejo de error `409` (#24).
 - RF5 Front Ventas: slice `ventasSlice` con selectores derivados de totales y pantalla `VentasPagina` mobile-first con filtros `desde`/`hasta` validados, resumen total, desglose por producto y por mes y estado vacío amigable (#25).
+- Documentación de cierre IA: `docs/bitacora.md` completa (evidencia de las 7 skills, veredictos `aceptado`/`ajustado`/`descartado` y líneas a romper a propósito RF1–RF5), `docs/impacto.md` (8 tareas reales medidas y conclusión) y `docs/cheatsheet.md` de una página (#28).
 
 ### Fixed
 - `RepositorioJson`: evitada la reescritura en disco durante transacciones de solo lectura y preservado el salto de línea final `\n`, verificado primero con test de reproducción (`debug-error`).
