@@ -1,0 +1,250 @@
+.panel {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sombra-media);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--color-texto);
+}
+
+.subtitulo {
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
+
+.botonVaciar,
+.botonQuitar,
+.botonCerrarAviso {
+  min-height: var(--altura-tactil);
+  padding: 0 0.875rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botonVaciar:hover:not(:disabled),
+.botonQuitar:hover:not(:disabled),
+.botonCerrarAviso:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.alertaError {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.textoAlerta {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ayudaAlerta {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+}
+
+.alertaExito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-ok-fondo);
+  border: 1px solid var(--color-ok);
+  color: var(--color-ok);
+}
+
+.exitoCuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tituloExito {
+  margin: 0;
+  font-weight: 700;
+}
+
+.textoExito {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.listaItems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.875rem;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  border: 1px solid var(--color-borde);
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.itemNombre {
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.itemPrecio {
+  font-size: 0.8125rem;
+  color: var(--color-texto-secundario);
+}
+
+.itemControles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.selectorCantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.botonPaso {
+  min-width: var(--altura-tactil);
+  min-height: var(--altura-tactil);
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botonPaso:hover:not(:disabled) {
+  background-color: var(--color-primario-suave);
+  border-color: var(--color-primario);
+}
+
+.botonPaso:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.valorCantidad {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.subtotal {
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.pie {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.filaTotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.etiquetaTotal {
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.montoTotal {
+  font-family: var(--fuente-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.botonConfirmar,
+.enlaceIngresar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-primario);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion-rapida);
+}
+
+.botonConfirmar:hover:not(:disabled),
+.enlaceIngresar:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto-sobre-primario);
+}
+
+.botonConfirmar:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.avisoRol {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
+
+@media (min-width: 640px) {
+  .item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

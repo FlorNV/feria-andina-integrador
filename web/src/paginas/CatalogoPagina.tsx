@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BadgeStock } from '../componentes/BadgeStock';
+import { PanelCarrito } from '../componentes/PanelCarrito';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
+import {
+  agregarAlCarrito,
+  seleccionarItemsCarrito,
+} from '../store/slices/carritoSlice';
 import {
   cargarCooperativasThunk,
   cargarProductosCooperativaThunk,
@@ -16,7 +21,7 @@ import {
   seleccionarProductos,
   seleccionarResumenCatalogo,
 } from '../store/slices/catalogoSlice';
-import { seleccionarUsuario } from '../store/slices/sesionSlice';
+import { seleccionarEsCooperativa, seleccionarUsuario } from '../store/slices/sesionSlice';
 import { formatearPrecioArs } from '../utilidades/formato';
 import estilos from './CatalogoPagina.module.css';
 
@@ -24,6 +29,9 @@ export function CatalogoPagina() {
   const dispatch = useAppDispatch();
 
   const usuario = useAppSelector(seleccionarUsuario);
+  const esCooperativa = useAppSelector(seleccionarEsCooperativa);
+  const itemsCarrito = useAppSelector(seleccionarItemsCarrito);
+
   const cooperativas = useAppSelector(seleccionarCooperativas);
   const cooperativaId = useAppSelector(seleccionarCooperativaId);
   const cooperativaActiva = useAppSelector(seleccionarCooperativaActiva);
@@ -65,8 +73,8 @@ export function CatalogoPagina() {
             Catálogo de la feria
           </h1>
           <p className={estilos.bajada}>
-            Elegí una cooperativa para ver sus productos disponibles y el stock actualizado en el
-            puesto.
+            Elegí una cooperativa para ver sus productos disponibles y armá tu pedido con control de
+            stock en vivo.
           </p>
         </div>
 
@@ -82,6 +90,8 @@ export function CatalogoPagina() {
           )}
         </div>
       </div>
+
+      <PanelCarrito />
 
       <div className={estilos.bloqueCooperativas} aria-label="Selector de cooperativas">
         <h2 className={estilos.etiquetaSeccion}>Cooperativas participantes</h2>
@@ -173,24 +183,47 @@ export function CatalogoPagina() {
 
           {estadoProductos === 'exito' && productos.length > 0 && (
             <ul className={estilos.grillaProductos}>
-              {productos.map((producto) => (
-                <li key={producto.id} className={estilos.tarjetaProducto}>
-                  <div className={estilos.tarjetaCuerpo}>
-                    <div className={estilos.tarjetaCabecera}>
-                      <h3 className={estilos.nombreProducto}>{producto.nombre}</h3>
-                      <BadgeStock stock={producto.stock} />
+              {productos.map((producto) => {
+                const cantidadEnCarrito =
+                  itemsCarrito.find((item) => item.productoId === producto.id)?.cantidad ?? 0;
+                const sinStock = producto.stock === 0;
+                const alLimite = cantidadEnCarrito >= producto.stock;
+
+                return (
+                  <li key={producto.id} className={estilos.tarjetaProducto}>
+                    <div className={estilos.tarjetaCuerpo}>
+                      <div className={estilos.tarjetaCabecera}>
+                        <h3 className={estilos.nombreProducto}>{producto.nombre}</h3>
+                        <BadgeStock stock={producto.stock} />
+                      </div>
+                      {producto.descripcion && (
+                        <p className={estilos.descripcionProducto}>{producto.descripcion}</p>
+                      )}
                     </div>
-                    {producto.descripcion && (
-                      <p className={estilos.descripcionProducto}>{producto.descripcion}</p>
-                    )}
-                  </div>
-                  <div className={estilos.tarjetaPie}>
-                    <span className={`${estilos.precio} numeros-tabulares`}>
-                      {formatearPrecioArs(producto.precio)}
-                    </span>
-                  </div>
-                </li>
-              ))}
+                    <div className={estilos.tarjetaPie}>
+                      <span className={`${estilos.precio} numeros-tabulares`}>
+                        {formatearPrecioArs(producto.precio)}
+                      </span>
+                      {!esCooperativa && (
+                        <button
+                          type="button"
+                          className={estilos.botonAgregar}
+                          onClick={() => dispatch(agregarAlCarrito(producto))}
+                          disabled={sinStock || alLimite}
+                        >
+                          {sinStock
+                            ? 'Agotado'
+                            : alLimite
+                              ? `Tope (${cantidadEnCarrito})`
+                              : cantidadEnCarrito > 0
+                                ? `Agregar (${cantidadEnCarrito})`
+                                : 'Agregar al pedido'}
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
