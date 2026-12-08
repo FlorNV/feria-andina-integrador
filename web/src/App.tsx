@@ -1,5 +1,6 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './componentes/Layout';
+import { AbmProductosPagina } from './paginas/AbmProductosPagina';
 import { CatalogoPagina } from './paginas/CatalogoPagina';
 import { LoginPagina } from './paginas/LoginPagina';
 import { useAppSelector } from './store/hooks';
@@ -31,6 +32,11 @@ function VistaPanel() {
             : 'Sesión activa como comprador. Desde acá vas a consultar el catálogo, confirmar pedidos y ver su estado.'}
         </p>
         <div className={estilos.acciones}>
+          {esCooperativa && (
+            <Link to="/panel/productos" className={estilos.botonPrimario}>
+              Gestionar productos y stock
+            </Link>
+          )}
           <Link to="/" className={estilos.botonSecundario}>
             Ver catálogo
           </Link>
@@ -47,6 +53,7 @@ export function App() {
         <Route path="/" element={<CatalogoPagina />} />
         <Route path="/ingresar" element={<LoginPagina />} />
         <Route path="/panel" element={<VistaPanel />} />
+        <Route path="/panel/productos" element={<AbmProductosPagina />} />
         <Route path="*" element={<CatalogoPagina />} />
       </Routes>
     </Layout>
