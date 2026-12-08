@@ -13,11 +13,13 @@ description: Configura el pipeline de integración continua de Feria Andina para
 
 - Revisá `AGENTS.md` y `docs/plan.md` para los comandos oficiales y los acuerdos del equipo.
 - El repo se organiza en `web/` (React + TypeScript + Redux Toolkit + Vitest + Testing Library) y `api/` (Express + Vitest + Supertest), cada uno con su `package.json`.
+- La persistencia es un archivo JSON (`api/data/datos.json`); los tests deben correr con store aislado y sin servicios externos (DB, etc.).
 - El criterio de éxito del brief exige que el pipeline esté en verde en `main`.
 
 **Restricciones:**
 
 - El pipeline debe ejecutar lint y tests de **cada** subcarpeta que los tenga; si una falla, el job falla.
+- El pipeline no debe depender de servicios externos (bases de datos, etc.); los tests de la API usan store en memoria/temporal y nunca escriben `api/data/datos.json`.
 - No incluir secretos ni credenciales en el workflow; usar variables/secretos del proveedor solo si es imprescindible y nunca versionarlos.
 - No modificar la estructura general de carpetas (`web/`, `api/`, `docs/`).
 - Mantener el workflow legible y con versiones de acciones fijadas.

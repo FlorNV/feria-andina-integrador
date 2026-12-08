@@ -11,7 +11,7 @@ description: Implementa el login simple y el control de acceso por rol (cooperat
 
 **Contexto:**
 
-- Revisá `AGENTS.md` y el contrato en `docs/api-pedidos.md` antes de definir rutas, payloads o códigos de respuesta.
+- Revisá `AGENTS.md` y el contrato en `docs/openapi.yaml` antes de definir rutas, payloads o códigos de respuesta.
 - El login es **simple**: no se espera OAuth, JWT complejo ni proveedores externos; mantenerlo acorde al alcance del MVP.
 - Hay dos roles con permisos distintos:
   - **cooperativa:** gestiona su catálogo, stock, pedidos recibidos, cambios de estado y ventas.
@@ -22,10 +22,11 @@ description: Implementa el login simple y el control de acceso por rol (cooperat
 
 - Aplicar control por rol **y** por `cooperativaId` en cada operación; nunca confiar en ids enviados por el cliente para autorizar.
 - Responder `401` ante falta de autenticación, `403` ante rol o cooperativa incorrectos y `404` ante recursos inexistentes, con formato `{ "error": "string" }`.
-- Usar **consultas parametrizadas** y no incluir secretos ni credenciales en el repo (ni en `.env` versionado).
+- Acceder a `api/data/datos.json` mediante la **capa de repositorio tipada**; validar estrictamente la entrada y no usar `eval` ni `SQL`.
 - Escribir credenciales/hashes de forma segura; no comparar contraseñas en texto plano.
+- Aislar los tests en un store en memoria o temporal; nunca escribir `api/data/datos.json` real.
 - Cubrir con tests: login válido/inválido, acceso con rol incorrecto, acceso cruzado entre cooperativas e intento de leer/modificar datos ajenos.
-- No cambiar rutas ni códigos de `docs/api-pedidos.md` sin actualizarlo primero.
+- No cambiar rutas ni códigos de `docs/openapi.yaml` sin actualizarlo primero.
 - No agregar dependencias nuevas sin explicarlo.
 
 **Formato de salida:**
@@ -33,4 +34,4 @@ description: Implementa el login simple y el control de acceso por rol (cooperat
 1. **Diseño breve del flujo:** autenticación, roles y reglas de ownership.
 2. **Código por archivo:** middleware de autenticación/autorización, controlador/ruta de login y validaciones, en bloques `typescript` con su ruta relativa.
 3. **Tests:** casos de login, rol y acceso cruzado.
-4. **Actualización de contrato:** qué se agregó a `docs/api-pedidos.md` (si aplica).
+4. **Actualización de contrato:** qué se agregó a `docs/openapi.yaml` (si aplica).

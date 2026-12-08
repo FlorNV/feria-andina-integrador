@@ -13,6 +13,7 @@ description: Refactoriza código existente de la API o del front de Feria Andina
 
 - Revisá los archivos a refactorizar, sus tipos en TypeScript y los tests existentes (Vitest en el front; Vitest + Supertest en la API).
 - En la API, respetá la separación de capas (ruta, controlador, servicio y validación) y el control por rol/`cooperativaId`.
+- La persistencia es `api/data/datos.json` a través de la **capa de repositorio tipada** (sin SQL ni `eval`); los tests usan un store en memoria o temporal.
 - En el front, respetá la organización de componentes, slices de Redux Toolkit y selectores, manteniendo el diseño mobile-first.
 - Aplicá las convenciones de `AGENTS.md` (nombres del dominio en español, contratos estables y tipos sin `any`).
 

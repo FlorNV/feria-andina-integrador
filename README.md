@@ -13,19 +13,19 @@ MVP de **Cardón Software** para la cooperativa **«Manos de la Quebrada»**. Re
 ## Stack
 
 - **Front (`web/`):** React, TypeScript, Redux Toolkit, Vitest y Testing Library.
-- **Back (`api/`):** Node.js, Express y PostgreSQL.
+- **Back (`api/`):** Node.js, Express y persistencia en archivo JSON `api/data/datos.json` mediante una capa de repositorio tipada en TypeScript estricto.
 - **CI:** GitHub Actions (lint + tests en cada PR).
-- **Contrato de API:** `docs/api-pedidos.md`.
+- **Contrato de API:** `docs/openapi.yaml`.
 
 ## Estructura
 
 - `web/` frontend.
-- `api/` backend.
-- `docs/` documentación, contrato de API y plan de trabajo.
+- `api/` backend; la persistencia es `api/data/datos.json` (seed inicial versionado).
+- `docs/` documentación, contrato de API (`docs/openapi.yaml`) y plan de trabajo.
 
 ## Puesta en marcha
 
-Requisitos: Node.js y PostgreSQL.
+Requisitos: Node.js (sin motor de base de datos externo).
 
 ```bash
 # API
@@ -42,6 +42,8 @@ npm run lint
 ```
 
 > La estructura `web/` y `api/` se está incorporando de forma incremental. Los comandos aplican una vez que cada subcarpeta tenga su `package.json`.
+>
+> Los tests corren sobre un store en memoria o un archivo temporal y nunca modifican `api/data/datos.json`.
 
 ## Equipo y flujo de trabajo
 

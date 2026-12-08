@@ -19,8 +19,8 @@ description: Analiza un error o test fallido a partir de su stack trace, lo repr
 **Restricciones:**
 
 - Nunca proponer el fix antes de tener un test en Vitest que reproduzca la falla (Vitest + Supertest cuando el error está en la API).
-- No modificar firmas públicas, rutas, tipos exportados ni respuestas del contrato definido en `docs/api-pedidos.md`.
-- No relajar validaciones de seguridad (ownership por cooperativa, roles, consultas parametrizadas) para hacer pasar un test.
+- No modificar firmas públicas, rutas, tipos exportados ni respuestas del contrato definido en `docs/openapi.yaml`.
+- No relajar validaciones de seguridad (ownership por cooperativa, roles, validación estricta en la capa de repositorio) para hacer pasar un test.
 - Mantener nombres en español, TypeScript estricto y cero dependencias nuevas sin justificación.
 - Verificar que `npm test` y `npm run lint` pasen tras aplicar la solución.
 
