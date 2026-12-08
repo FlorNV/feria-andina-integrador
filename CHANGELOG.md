@@ -19,6 +19,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - RF2 Front Catálogo: slice `catalogoSlice` con thunks y selectores derivados, componente `BadgeStock` y pantalla pública mobile-first `CatalogoPagina` con estados carga/vacío/error (#16).
 - RF3 Back: endpoint `POST /pedidos` exclusivo para rol `comprador` con validación de ítems y cooperativa, control previo de stock (acumulando productos repetidos y respondiendo `409` sin mutaciones ante faltante), descuento atómico, cálculo de totales e historial inicial `recibido` (#20).
 - RF4 Back: endpoints `GET /pedidos` (filtrado estricto por `cooperativaId` o `compradorId` de la sesión) y `PATCH /pedidos/:id/estado` exclusivo para cooperativa dueña con transición estricta `recibido → preparado → entregado`, registro en `historialEstados` y errores `400/401/403/404/409` (#21).
+- RF5 Back: endpoint `GET /ventas` exclusivo para rol `cooperativa` con agregación tipada en repositorio por producto (incluyendo bajas lógicas) y por mes (`YYYY-MM`) según fecha de cambio a `entregado`, filtros inclusivos `desde`/`hasta` validados (`400` ante fechas inexistentes o rango invertido) y aislamiento estricto por sesión (#22).
 - RF2 Front ABM: pantalla `AbmProductosPagina` exclusiva para cooperativas con alta, edición, confirmación inline de baja, validación local y thunks Redux (`crearProductoThunk`, `modificarProductoThunk`, `eliminarProductoThunk`) (#17).
 
 ### Removed

@@ -8,6 +8,7 @@ import { authRutas } from './rutas/auth.rutas';
 import { healthRutas } from './rutas/health.rutas';
 import { pedidosRutas } from './rutas/pedidos.rutas';
 import { productosRutas } from './rutas/productos.rutas';
+import { ventasRutas } from './rutas/ventas.rutas';
 
 export function crearApp(
   repositorio: RepositorioDatos,
@@ -30,6 +31,7 @@ export function crearApp(
   app.use(authRutas());
   app.use(productosRutas());
   app.use(pedidosRutas());
+  app.use(ventasRutas());
   app.use(noEncontrado);
   app.use(manejadorErrores);
 
