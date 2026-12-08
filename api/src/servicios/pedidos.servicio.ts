@@ -1,0 +1,111 @@
+import { randomUUID } from 'node:crypto';
+import { Conflicto, ErrorValidacion, NoEncontrado } from '../errores/errores';
+import type { RepositorioDatos } from '../repositorios/repositorio';
+import type { ItemPedido, Pedido, Producto } from '../tipos/dominio';
+import type {
+  ItemPedidoEntrada,
+  PedidoDatosEntrada,
+} from '../validaciones/pedidos.validacion';
+
+interface ItemConsolidado {
+  producto: Producto;
+  cantidad: number;
+}
+
+function acumularCantidadesPorProducto(items: ItemPedidoEntrada[]): ItemPedidoEntrada[] {
+  const cantidadesPorProducto = new Map<string, number>();
+
+  for (const item of items) {
+    const acumulado = cantidadesPorProducto.get(item.productoId) ?? 0;
+    cantidadesPorProducto.set(item.productoId, acumulado + item.cantidad);
+  }
+
+  return Array.from(cantidadesPorProducto.entries(), ([productoId, cantidad]) => ({
+    productoId,
+    cantidad,
+  }));
+}
+
+function redondearMoneda(valor: number): number {
+  return Math.round(valor * 100) / 100;
+}
+
+/**
+ * Crea y confirma un pedido verificando existencia, estado activo, pertenencia
+ * a la cooperativa y stock suficiente de todos los ítems antes de descontar.
+ */
+export async function crearPedido(
+  repositorio: RepositorioDatos,
+  compradorIdSesion: string,
+  entrada: PedidoDatosEntrada,
+): Promise<Pedido> {
+  return repositorio.transaccion((datos) => {
+    const existeCooperativa = datos.cooperativas.some(
+      (cooperativa) => cooperativa.id === entrada.cooperativaId,
+    );
+    if (!existeCooperativa) {
+      throw new NoEncontrado('Cooperativa no encontrada');
+    }
+
+    const itemsAcumulados = acumularCantidadesPorProducto(entrada.items);
+    const itemsValidados: ItemConsolidado[] = [];
+
+    // Verificar existencia, estado activo y pertenencia antes de validar stock o mutar
+    for (const item of itemsAcumulados) {
+      const producto = datos.productos.find((p) => p.id === item.productoId);
+      if (!producto || !producto.activo) {
+        throw new NoEncontrado('Producto no encontrado');
+      }
+
+      if (producto.cooperativaId !== entrada.cooperativaId) {
+        throw new ErrorValidacion(
+          'Todos los productos del pedido deben pertenecer a la cooperativa indicada',
+        );
+      }
+
+      itemsValidados.push({ producto, cantidad: item.cantidad });
+    }
+
+    // Verificar stock de TODOS los ítems antes de descontar ninguno
+    for (const { producto, cantidad } of itemsValidados) {
+      if (producto.stock < cantidad) {
+        throw new Conflicto(
+          `Stock insuficiente para "${producto.nombre}" (disponible: ${producto.stock}, solicitado: ${cantidad})`,
+        );
+      }
+    }
+
+    const ahora = new Date().toISOString();
+    const itemsPedido: ItemPedido[] = itemsValidados.map(({ producto, cantidad }) => {
+      producto.stock -= cantidad;
+      producto.actualizadoEn = ahora;
+
+      return {
+        productoId: producto.id,
+        nombre: producto.nombre,
+        cantidad,
+        precioUnitario: producto.precio,
+        subtotal: redondearMoneda(producto.precio * cantidad),
+      };
+    });
+
+    const total = redondearMoneda(
+      itemsPedido.reduce((acumulado, item) => acumulado + item.subtotal, 0),
+    );
+
+    const nuevoPedido: Pedido = {
+      id: `ped-${randomUUID()}`,
+      cooperativaId: entrada.cooperativaId,
+      compradorId: compradorIdSesion,
+      items: itemsPedido,
+      total,
+      estado: 'recibido',
+      historialEstados: [{ estado: 'recibido', fecha: ahora }],
+      creadoEn: ahora,
+      actualizadoEn: ahora,
+    };
+
+    datos.pedidos.push(nuevoPedido);
+    return structuredClone(nuevoPedido);
+  });
+}
