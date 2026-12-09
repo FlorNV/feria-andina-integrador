@@ -32,6 +32,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Changed
 - Refactor seguro en `api/src/servicios/pedidos.servicio.ts` (`refactor-seguro`): extraídas funciones puras `validarItemsYCooperativa`, `verificarStockSuficiente` y `verificarTransicionEstado` sin alterar contratos públicos.
+- Cierre de contrato y documentación (#27): `GET /pedidos` documenta `403` defensivo por sesión de cooperativa inválida; `Usuario.cooperativaId` se define como campo opcional (omitido para comprador); README reescrito con setup Node 20+ limpio, comandos de ejecución/lint/typecheck/test/build, credenciales demo del seed y sección explícita de CI/protección de `main`.
 
 ### Removed
 - Plantilla duplicada `planificacion.md` de la raíz del repositorio (PR #30).

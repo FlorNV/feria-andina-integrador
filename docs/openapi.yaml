@@ -225,6 +225,8 @@ paths:
                   $ref: '#/components/schemas/Pedido'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
   /pedidos/{id}/estado:
     patch:
       tags: [Pedidos]
@@ -389,8 +391,7 @@ components:
           $ref: '#/components/schemas/Rol'
         cooperativaId:
           type: string
-          nullable: true
-          description: Presente solo para rol cooperativa.
+          description: Presente únicamente para rol cooperativa; se omite para rol comprador.
     LoginRequest:
       type: object
       required: [email, password]
