@@ -28,7 +28,7 @@ MVP de **Cardón Software** para la cooperativa **«Manos de la Quebrada»**. Re
 Requisitos: **Node.js 20+** (sin motor de base de datos externo). No se necesitan servicios adicionales.
 
 ```bash
-git clone <URL_DEL_REPO>
+git clone https://github.com/FlorNV/feria-andina-integrador.git
 cd feria-andina-integrador
 ```
 
